@@ -1,0 +1,1329 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ari Alerts</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+Pro:wght@400;600;700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&amp;display=swap"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:light;--ink:#2a1c16;--paper:#f4eee4;--wine:#641f2c;--line:#cbbba7;--muted:#665448}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main,nav{max-width:1170px;margin:auto;padding:24px clamp(16px,4vw,42px)}nav{font:italic 25px Georgia;border-bottom:1px solid var(--line)}header{display:grid;grid-template-columns:1fr 1fr;background:#281b16;color:#fff3df;margin-bottom:36px;border:1px solid #493329}.hero-copy{padding:clamp(28px,5vw,68px)}.hero-image{min-height:280px;background:#492831}.kicker{font-size:.875rem;text-transform:uppercase;letter-spacing:.16em;color:#e2c5a0}h1{font:clamp(52px,8vw,104px)/.85 Georgia;margin:22px 0;letter-spacing:-.07em}h1 em{font-weight:400}header p{max-width:32ch;margin-bottom:24px;color:#ead8c6}h2,h3{font-family:Georgia;font-weight:400}h2{font-size:2rem;margin:0 0 14px}h3{font-size:1.5rem;margin:14px 0 4px}button,input,select{font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:2px;background:#fffaf1;color:inherit}button{cursor:pointer}.primary{background:var(--wine);color:#fff8ec;border-color:var(--wine)}header .primary{background:#ead7b9;color:#2a1c16;border-color:#ead7b9}.toolbar,.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar input{flex:1;min-width:180px}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}.card,.empty{background:#fffaf1;border:1px solid var(--line);border-top:3px solid var(--wine);padding:22px}.badge{display:inline-block;background:#eadcc9;color:#49362b;border-radius:2px;padding:4px 10px;font: .9rem system-ui;vertical-align:middle}.price{font:34px Georgia;margin:12px 0}.muted{color:var(--muted)}.empty{text-align:center;padding:36px 20px}.empty h3{margin-top:0}dialog{width:min(94vw,500px);max-height:90vh;border:1px solid var(--line);background:var(--paper);color:inherit;padding:24px}dialog::backdrop{background:#271910aa}label{display:grid;gap:4px;margin:9px 0}a{color:var(--wine)}summary{cursor:pointer;margin:14px 0}li{margin-bottom:8px}footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}:focus-visible{outline:2px solid #a96a38;outline-offset:3px}@media(max-width:650px){header{grid-template-columns:1fr}.hero-image{min-height:180px}main,nav{padding-top:16px;padding-bottom:16px}}
+
+.dashboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:30px}.dashboard button{text-align:left;font:1.18rem Georgia;padding:16px}.dashboard button[aria-pressed=true]{background:var(--wine);color:white}.shelf{display:flex;flex-wrap:wrap;gap:20px;padding:20px;background:linear-gradient(110deg,#38211a,#67402b,#38211a);border-bottom:9px solid #271811;margin:14px 0 28px}.sleeve{width:145px;min-height:145px;overflow-wrap:anywhere;display:grid;align-content:space-between;text-align:left;background:linear-gradient(135deg,#6b2934,#33171e);color:#fff2df;border:1px solid #b4866d;box-shadow:4px 5px 0 #20140f;font:1.1rem Georgia}.sleeve:before{content:'◉';font:2.3rem Georgia;color:#e1bf8d}.shelf p{color:#fff2df;margin:0}.owned-toggle{display:flex;grid-template-columns:auto 1fr;align-items:center;gap:8px}.section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px}
+
+body.makeup{--paper:#edecf6;--ink:#242439;--line:#b9b8cc;--wine:#39335e;--muted:#535269}body.makeup .card,body.makeup .empty,body.makeup input,body.makeup select{background:#faf9ff}body.makeup .badge{background:#dedbf1;color:#363252}#beauty-banner{margin-bottom:26px;padding:30px;border:1px solid #b9b8cc;border-radius:32px 32px 10px 10px;background:radial-gradient(ellipse at 85% 0%,white,transparent 45%),linear-gradient(115deg,#c7c1e8,#ecebf5 55%,#b9bad0);color:#242439}#beauty-banner h2{font:500 clamp(2rem,6vw,4rem)/1 system-ui;letter-spacing:-.06em}#beauty-banner p{margin-bottom:0}label[hidden]{display:none}
+
+:root{color-scheme:dark;--paper:#101011;--ink:#f4f2ef;--line:#545458;--wine:#ddd9d2;--muted:#bbb8b3}
+nav{font-style:normal;letter-spacing:.11em;text-transform:uppercase;font-size:1rem}
+header{isolation:isolate;position:relative;background:#111113;border-color:#565559;color:var(--ink);grid-template-columns:1.05fr 1fr}
+.hero-copy{background:linear-gradient(90deg,#101012 10%,#111113d9),url(monochrome.webp) center 42%/cover}
+.hero-image{background:#232326 url(album-collage.webp) center 45%/cover;min-height:390px}
+.kicker,header p{color:#ddd8d0}h1{letter-spacing:-.065em}h1 em{color:#e3d9c9}
+button,input,select,.card,.empty{background:#1b1b1e}.card,.empty{border-top-color:#a8a5a0}
+.primary,header .primary,.dashboard button[aria-pressed=true]{background:#e9e6e1;color:#161618;border-color:#e9e6e1}
+.badge{background:#353538;color:#f4f2ef}.dashboard button{background:linear-gradient(142deg,#2b2b2e,#161618);border-color:var(--line)}
+.shelf{background:linear-gradient(#29292c,#171719);border-bottom-color:#747477}.shelf p{color:var(--ink)}.sleeve{background:linear-gradient(145deg,#515153,#161618);color:#f4f2ef;border-color:#8d8982;box-shadow:4px 5px 0 #080809}.sleeve:before{color:#d7d4ce}
+body.makeup{--paper:#151519;--ink:#f4f2ef;--line:#605d67;--wine:#e2dcea;--muted:#c7c2cc}
+body.makeup .card,body.makeup .empty,body.makeup input,body.makeup select{background:#222127}body.makeup .badge{background:#39343f;color:#f4f2ef}
+#beauty-banner{background:linear-gradient(120deg,#2d2b34,#494650,#29272e);color:var(--ink);border-color:var(--line)}
+:focus-visible{outline-color:#f2c98e}
+@media(max-width:650px){header{grid-template-columns:1fr}.hero-image{min-height:230px;background-position:center 38%}}
+
+.shelf{align-items:start}.sleeve{display:grid;align-content:start;width:clamp(115px,19vw,178px);padding:5px;gap:7px}.sleeve:before{content:none}.sleeve img,.sleeve-placeholder{display:grid;place-items:center;width:100%;aspect-ratio:1;background:#111;color:#ddd;object-fit:contain}.sleeve-placeholder{font-size:2.5rem}.sleeve-title{padding:3px 5px;font-size:.9rem;line-height:1.3}
+
+#live-dashboard{margin:0 0 32px;padding:20px;border:1px solid var(--line);background:#19191c}#live-results{display:grid;gap:12px}.listing-group{border-top:1px solid var(--line);padding-top:8px}.listing-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 20px;padding:9px 0}.listing-row span:last-child{text-align:right}@media(max-width:480px){.listing-row{grid-template-columns:1fr}.listing-row span:last-child{text-align:left}}
+
+.shelf{display:block;padding:clamp(18px,5vw,56px);border:1px solid #a3937f;background:#c6b49d url(plaster.webp) center top/100% auto repeat-y;box-shadow:inset 0 0 40px #59433135}
+.ledge-row{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:clamp(8px,3vw,36px);padding:0 3% 8px;margin:0 0 clamp(25px,5vw,60px)}
+.shelf-sort-label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;max-width:100%}
+#shelf-sort{min-height:44px;max-width:100%;min-width:0}
+.shelf-navigation{justify-content:center;gap:12px;margin-top:16px}
+.shelf-navigation button{min-height:44px;padding:8px 18px;border:1px solid var(--wine);border-radius:999px;background:var(--paper);color:var(--ink);font-weight:600}
+.shelf-navigation button:hover:not(:disabled){background:var(--wine);color:#fff}
+.shelf-navigation button:disabled{opacity:.45}
+#shelf-page{min-width:7ch;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.shelf-navigation[hidden]{display:none}
+.shelf-slot{min-width:0;display:grid;gap:6px}
+.shelf-remove{align-self:end;justify-self:center;font-size:.875rem}
+.ledge-row:last-child{margin-bottom:8px}
+.ledge-row:after,.empty-ledge{content:'';position:absolute;inset:auto 0 0;height:clamp(6px,1.1vw,12px);background:linear-gradient(#5d4230,#2a1a13 35%,#342219 75%,#1a110d);box-shadow:0 6px 8px #3c271775;pointer-events:none}
+.shelf .sleeve{position:relative;width:100%;min-height:0;aspect-ratio:1;padding:0;display:block;background:#2d2520;border:0;border-radius:0;box-shadow:2px 3px 9px #32211666}
+.shelf .sleeve{height:auto;perspective:800px;overflow:visible}
+.sleeve-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .38s ease;pointer-events:none}
+.sleeve-face{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;overflow:hidden}
+.shelf .sleeve img{display:block;width:100%;height:100%;object-fit:cover}
+.shelf .product-sleeve img{object-fit:contain;background:var(--paper)}
+#record-section .sleeve:not(.product-sleeve){background:transparent;box-shadow:none}
+.shelf-slot{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-self:stretch}
+.shelf .sleeve:not(.product-sleeve) img{position:absolute;inset:0;aspect-ratio:auto;object-fit:cover}
+.shelf .sleeve:not(.product-sleeve) img,.shelf .sleeve:not(.product-sleeve) .sleeve-placeholder{background:transparent}
+.sleeve-back{transform:rotateY(180deg);background:#2d2520;color:#fff3df;padding:8%;text-align:center;font:600 clamp(.75rem,2vw,1.35rem)/1.2 Georgia,serif;overflow-wrap:anywhere}
+.shelf .sleeve:not(.product-sleeve) .sleeve-back{font-family:system-ui,sans-serif}
+@media (hover:hover){.shelf .sleeve:hover .sleeve-flip{transform:rotateY(180deg)}}
+.shelf .sleeve:focus-visible .sleeve-flip{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.sleeve-flip{transition:none}}
+.shelf p{color:#2e2118;margin:0 0 14px}.empty-ledge{position:relative;display:block}
+
+body.makeup{color-scheme:light;--paper:#f3f0fa;--ink:#201b2b;--line:#bfb7d0;--wine:#473368;--muted:#5c516b}
+body.makeup #add-wish{display:none}
+body.makeup .dashboard{margin-bottom:22px}
+body.makeup button,body.makeup .dashboard button{background:#fbf9ff;color:var(--ink);border-radius:24px}
+body.makeup .primary,body.makeup .dashboard button[aria-pressed=true]{background:#262037;border-color:#262037;color:#fff}
+body.makeup .card,body.makeup input,body.makeup select{background:#fbf9ff;color:var(--ink)}
+body.makeup .card{border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 16px #4e376012}
+body.makeup h2,body.makeup h3,body.makeup .price{font-family:system-ui,sans-serif;letter-spacing:-.04em}
+body.makeup .empty{background:linear-gradient(135deg,#f9f6ff,#e7e0f4);border:1px solid var(--line);border-radius:16px}
+body.makeup .badge{background:#e4d9f5;color:#35264b;border-radius:20px}
+body.makeup #beauty-banner{display:grid;grid-template-columns:1fr 1.15fr;overflow:hidden;padding:0;border-radius:26px;background:linear-gradient(130deg,#f9f7ff,#dad0ed);color:var(--ink)}
+body.makeup #beauty-banner[hidden]{display:none}
+.beauty-copy{padding:clamp(24px,5vw,58px);align-self:center}.beauty-copy>span{font-size:.875rem;letter-spacing:.12em;text-transform:uppercase}
+#beauty-banner h2{font-size:clamp(2.4rem,5vw,4.4rem);line-height:.9;margin:16px 0}
+#beauty-banner p{margin:0 0 22px}.beauty-copy a{display:block;margin-top:14px}
+.beauty-photo{min-height:300px;background:#cfbfe5 url(beauty-campaign.webp) center/cover}
+@media(max-width:650px){body.makeup #beauty-banner{grid-template-columns:1fr}.beauty-photo{min-height:215px}}
+.wishlist-image{display:block;width:100%;max-width:200px;height:auto;aspect-ratio:1;object-fit:contain;background:#ece9e6;border-radius:4px;margin:8px 0 12px}.listing-group .wishlist-image{max-width:120px}
+
+.dashboard,body.makeup .dashboard{display:flex;flex-wrap:nowrap;align-items:end;gap:4px;margin:0;overflow-x:auto;padding:6px 5px 0;scrollbar-width:thin}
+.dashboard button,body.makeup .dashboard button{flex:0 0 auto;border-radius:12px 16px 0 0;padding:11px clamp(13px,2vw,25px);background:#303032;color:#f2efeb;border:1px solid #6d6861;border-bottom:0;font:1rem Georgia;white-space:nowrap;box-shadow:inset 0 -7px 9px #0003}
+.dashboard button:hover,body.makeup .dashboard button:hover{background:#484346}
+.dashboard button[aria-pressed=true],body.makeup .dashboard button[aria-pressed=true]{padding-top:17px;background:#ddd0ba;color:#211a14;border-color:#ddd0ba;box-shadow:none}
+.folder-panel{padding:clamp(13px,3vw,30px);border:1px solid #6d6861;border-top:4px solid #ddd0ba;border-radius:0 0 8px 8px;background:#151517}
+body.makeup .folder-panel{background:#f9f6ff;border-color:#bfb7d0;border-top-color:#d5c4ed}
+body.makeup .dashboard button{background:#e0d6ef;color:#282036;border-color:#bfb7d0}
+body.makeup .dashboard button[aria-pressed=true]{background:#d5c4ed;color:#261b35;border-color:#d5c4ed}
+.dashboard button:focus-visible{outline-offset:-4px}
+.home-wishlist #cards{grid-template-columns:1fr;gap:0}.home-wishlist #cards .card{display:grid;grid-template-columns:minmax(72px,110px) minmax(0,1fr);gap:18px;align-items:start;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:16px 0}.home-wishlist #cards .card>.wishlist-row-details:only-child{grid-column:1/-1}.home-wishlist #cards .wishlist-image{margin:0}.home-wishlist #cards .price{font-size:1.4rem}
+
+.home-wishlist #cards .card{display:block}
+.wishlist-disclosure>summary{display:flex;align-items:center;gap:14px;margin:0;min-height:44px}
+.wishlist-disclosure>summary::after{content:'+';margin-left:auto;color:var(--muted);font-size:1.3rem}
+.wishlist-disclosure[open]>summary::after{content:'−'}
+.wishlist-disclosure>summary .wishlist-image{width:64px;flex:none}
+.wishlist-item-title{font:1.15rem Georgia;overflow-wrap:anywhere}
+.wishlist-disclosure>.wishlist-row-details{padding:14px 0 0}
+#merch-catalog{margin-bottom:32px}#merch-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,155px),1fr));gap:16px}.merch-product{min-width:0}.merch-product button{display:grid;width:100%;text-align:left;gap:8px;padding:8px}.merch-product img,.merch-product .product-placeholder{width:100%;aspect-ratio:1;object-fit:contain;background:#ece9e6;border-radius:3px}.merch-product select{width:100%}.merch-product button:disabled{opacity:.65}
+.home-wishlist .folder-panel,.home-wishlist #sync-status,.home-wishlist main>footer{display:none}
+#price-tracker{padding:clamp(16px,4vw,34px);border:1px solid #42474e;border-top:4px solid #ddd0ba;background:#161a1f}.tracker-controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tracker-controls button[aria-pressed=true]{background:#ddd0ba;color:#18191c}.tracker-quote{font:clamp(2rem,7vw,4rem) Georgia;margin:14px 0 0}.tracker-chart{width:100%;display:block;margin:12px 0}.tracker-chart text{font:15px system-ui;fill:#dfdfdf}.tracker-change{font:1rem system-ui;color:#7de2bf;margin-left:14px}.tracker-change.up{color:#ff9eaa}
+.tracker-quotes{margin-top:24px}.tracker-quotes table{width:100%;border-collapse:collapse}.tracker-quotes th,.tracker-quotes td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}.tracker-quotes th:last-child,.tracker-quotes td:last-child{text-align:right;white-space:nowrap}
+.tracker-price-summary .tracker-controls>div{flex:1;min-width:90px;padding:10px;border:1px solid var(--line)}.tracker-price-summary strong{display:block;font-size:1.15rem}
+.shelf .sleeve[aria-pressed=true]{outline:3px solid #e7b573;outline-offset:3px}
+
+.tracker-stock-out{color:#ff858f;font-weight:750}.tracker-product{flex-wrap:wrap}
+#price-tracker .tracker-lowest{color:#79e0af;font-weight:750}
+#price-tracker,#price-tracker :is(h2,h3,h4,button,select,option,.tracker-quote,.tracker-change,.tracker-chart text){font-family:'Patrick Hand','Comic Sans MS',cursive}
+#price-tracker{font-size:1.125rem}
+.music-wishlist #cards{display:block}.music-wishlist #cards .card{display:flow-root;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0}.music-wishlist #cards .wishlist-image{float:left;width:72px;margin:0 14px 8px 0}.music-lowest a{color:#79e0af;font-weight:700}
+#home-record-player{margin-top:24px;padding:clamp(16px,4vw,32px);background:#181619;border:1px solid #585057;display:grid;grid-template-columns:minmax(140px,1fr) minmax(0,1.8fr);gap:24px;align-items:center}#home-record-player[hidden]{display:none}.record-deck{position:relative;aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(135deg,#393139,#201c21);border:1px solid #655961;border-radius:12px}#playing-vinyl{width:80%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#161518 0 2px,#252429 3px 4px);box-shadow:0 5px 15px #0009;display:grid;place-items:center;animation:record-spin 1.8s linear infinite;animation-play-state:paused}#playing-vinyl.is-playing{animation-play-state:running}#playing-vinyl:after{content:'';width:32%;aspect-ratio:1;border-radius:50%;background:#000 var(--record-art,none) center/cover}.record-arm{position:absolute;right:12%;top:12%;height:48%;width:5px;background:#c6bfc3;transform:rotate(24deg);transform-origin:top;border-radius:5px;box-shadow:2px 2px 3px #0008}.record-arm:before{content:'';position:absolute;top:-6px;left:-5px;width:15px;height:15px;background:#aaa0a8;border-radius:50%}@keyframes record-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#playing-vinyl{animation:none}}@media(max-width:640px){#home-record-player{grid-template-columns:1fr}.record-deck{width:min(100%,240px);justify-self:center}}
+#playing-vinyl{background:repeating-radial-gradient(circle,transparent 0 2px,#24162628 3px 4px),conic-gradient(from 18deg,#ffffff49,transparent 16%,#21142330 40%,#ffffff42 56%,transparent 72%,#2114232b),var(--vinyl-color,#252429)}
+#home-record-player{grid-template-columns:minmax(0,1fr)}
+#home-record-player .record-controls{justify-self:start;max-width:100%}
+#player-album{max-width:100%}
+#home-record-player .record-deck{justify-self:center;width:min(100%,320px)}
+.record-tracks{width:min(100%,640px);justify-self:center}
+.record-tracks>summary{padding:10px 0}
+
+#home-record-player .record-deck{width:min(100%,480px);aspect-ratio:1.22;display:block;border:0;border-radius:0;background:none}
+.record-lid{position:absolute;inset:2% 11% 34% 14%;transform:skewX(17deg);transform-origin:bottom;border:2px solid #9f7b54;border-radius:8px 8px 3px 3px;background:linear-gradient(132deg,#ffe7b329,#fff3d00a 45%,#e1af6639);box-shadow:inset -11px 4px 0 #e6bb7f32,0 4px 12px #0005}
+.record-cabinet{position:absolute;inset:69% 1% 3% 1%;border-radius:6px 11px 16px 11px;background:repeating-linear-gradient(95deg,#351e1460 0 2px,transparent 4px 9px),linear-gradient(125deg,#6a3e26,#a4734d 65%,#57351f);box-shadow:0 14px 16px #0008}
+.record-cabinet::before{content:'';position:absolute;inset:9% 23% 4% 1%;border:2px solid #161315;border-radius:3px 6px 5px 6px;background:repeating-linear-gradient(#111 0 3px,#484348 4px 5px);box-shadow:inset 0 0 11px #000}
+.record-plinth{position:absolute;inset:54% 1% 28% 1%;clip-path:polygon(14% 0,90% 0,100% 100%,0 100%);background:repeating-linear-gradient(6deg,#4427192e 0 1px,transparent 2px 6px),linear-gradient(#ad805c,#694129);border-bottom:2px solid #3e2618}
+.record-platter{position:absolute;left:12%;top:28%;width:59%;aspect-ratio:1;display:grid;place-items:center;transform:scaleY(.4);border:4px solid #c2bdb8;border-radius:50%;background:#191819;box-shadow:0 12px 0 #817a75,0 20px 15px #0009}
+#playing-vinyl{width:94%}
+#home-record-player .record-arm{right:16%;top:54%;width:6px;height:29%;transform:rotate(63deg);background:linear-gradient(90deg,#282628,#c8c2be,#504b4c);box-shadow:2px 2px 4px #0009}
+#home-record-player .record-arm::before{background:#222;width:20px;height:20px;left:-7px;top:-7px}
+.record-knobs{position:absolute;right:12%;top:67%;width:9%;height:4%;border-radius:50%;background:linear-gradient(90deg,#554842,#d1bcaa,#6d5a4c);box-shadow:0 3px 0 #30221c}
+
+@font-face{font-family:"Safira March";src:url(safira-march.ttf) format("truetype");font-display:swap}
+body:not(.makeup),body:not(.makeup) :is(button,input,select,textarea,option,.kicker,.badge,.price,.tracker-quote,.tracker-change,.tracker-chart text,.wishlist-item-title){font-family:"Source Serif Pro",Georgia,serif}
+body:not(.makeup) :is(nav,h1,h2,h3,h4),body:not(.makeup) #price-tracker :is(h2,h3,h4){font-family:"Safira March",Georgia,serif}
+body:not(.makeup) #price-tracker :is(button,select,option,.tracker-quote,.tracker-change,.tracker-chart text){font-family:"Source Serif Pro",Georgia,serif}
+#home-record-player{background:#000}
+#home-record-player .record-deck{width:min(100%,500px);aspect-ratio:1.35}
+.record-lid{inset:3% 10% 34%;transform:perspective(900px) rotateX(-14deg);background:linear-gradient(120deg,#322618 0%,#16130f 50%,#40301b 100%);border-color:#8b7152;box-shadow:inset 0 0 0 5px #c8a97822}
+.record-plinth{inset:54% 3% 27%;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
+.record-cabinet{inset:72% 3% 5%;border-radius:5px 5px 10px 10px}
+.record-cabinet::before{inset:10% 3% 10%;border-radius:4px}
+.record-platter{left:13%;top:24%;width:59%;transform:scaleY(.32)}
+#home-record-player .record-arm{right:17%;top:55%;height:25%;transform:rotate(66deg)}
+.record-knobs{right:12%;top:67%}
+body #price-tracker,body #price-tracker *{font-family:"Source Serif Pro",Georgia,serif!important}
+
+body[data-collection-theme="pink"]{--paper:#f9e7ed;--ink:#422532;--line:#cba5b4;--wine:#77324f;--muted:#684653;--panel:#fff5f8;--tab:#e9bccd;--field:#fffafd}
+body[data-collection-theme="blue"]{--paper:#e4f1f8;--ink:#213849;--line:#a4bfcf;--wine:#28536d;--muted:#455e6e;--panel:#f4fbff;--tab:#b9d9e9;--field:#fcfeff}
+body[data-collection-theme="christmas"]{--paper:#123229;--ink:#fff5e4;--line:#98794d;--wine:#f6d9a0;--muted:#ebdfc8;--panel:#193c32;--tab:#922f40;--field:#234a3e}
+body:is([data-collection-theme="pink"],[data-collection-theme="blue"],[data-collection-theme="christmas"]){background:var(--paper);color:var(--ink)}
+body[data-collection-theme]:not([data-collection-theme=""]) .folder-panel{background:var(--panel);border-color:var(--line);border-top-color:var(--tab)}
+body[data-collection-theme]:not([data-collection-theme=""]) .dashboard button[aria-pressed=true]{background:var(--tab);border-color:var(--tab);color:var(--ink)}
+body[data-collection-theme]:not([data-collection-theme=""]) :is(.card,.empty,button,input,select,dialog){background:var(--field);color:var(--ink);border-color:var(--line)}
+body[data-collection-theme]:not([data-collection-theme=""]) .primary{background:var(--wine);color:var(--panel)}
+body[data-collection-theme]:not([data-collection-theme=""]) a{color:var(--wine)}
+body[data-collection-theme="christmas"] #merch-catalog-title{color:#f6d9a0}
+body[data-collection-theme="christmas"] #merch-catalog{border-top:3px solid #b04a58;padding-top:16px}
+
+@media(max-width:600px){
+ main{padding-inline:12px}
+ #price-tracker,.folder-panel{min-width:0;padding-inline:12px}
+ #tracker-content>select,.toolbar input,.toolbar select{max-width:100%;min-width:0}
+ .dashboard button,.tracker-controls button,.section-head button,.actions button{min-height:44px}
+ .tracker-price-summary .tracker-controls>div{min-width:0;overflow-wrap:anywhere}
+ .tracker-quotes td:first-child{overflow-wrap:anywhere}
+ .tracker-quotes td:last-child{white-space:normal}
+ .tracker-chart text{font-size:18px}
+ dialog{width:min(94vw,520px);max-height:90dvh;overflow:auto}
+ dialog input,dialog select{max-width:100%;min-width:0;font-size:16px}
+}
+
+body.sale-page :is(.folder-panel,#sync-status,main>footer){display:none}
+#sale-newsletter{max-width:860px;margin:auto;background:#e5eee0;color:#233b30;padding:clamp(20px,6vw,60px);border-top:4px solid #496852}
+.sale-masthead{text-align:center;border-bottom:2px solid #6d8971;padding-bottom:18px}.sale-masthead h2{font-size:clamp(2rem,8vw,4rem);margin:10px 0}
+#sale-newsletter article{padding:18px 0;border-bottom:1px solid #adbfac}#sale-newsletter article:last-child{border-bottom:0}#sale-newsletter a{color:#305740}.sale-masthead img{width:clamp(84px,17vw,140px);aspect-ratio:1;object-fit:cover;border-radius:50%;filter:saturate(.55);border:2px solid #819982}.sale-masthead>p:first-of-type{letter-spacing:.18em}
+
+main>header{position:sticky;top:0;z-index:0;margin-bottom:0;color:#f4f2ef}
+main>header h1{font-family:"Safira March",Georgia,serif}
+main>header .hero-copy :is(p,button,.kicker){font-family:"Source Serif Pro",Georgia,serif}
+main>header .hero-copy .primary{background:#e9e6e1;color:#161618;border-color:#e9e6e1;border-radius:2px}
+.tab-sheet{position:relative;z-index:1;background:var(--paper);padding-top:14px;min-height:100svh}
+:is(.home-wishlist,.sale-page) .tab-sheet>footer{display:none}
+@media(max-width:650px){main>header .hero-image{min-height:175px}}
+
+#sale-newsletter{background:#f5f5ec;color:#243a31;border-top-color:#536c5a}
+#sale-newsletter .sale-masthead{padding:30px 16px;background:linear-gradient(#dfeaddd9,#eef2e5ef),url(sale-satin.webp) center/cover;border-bottom:1px solid #adbdab}
+#sale-newsletter .sale-masthead h2{letter-spacing:-.035em}
+.sale-photo-spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,16px);margin:18px 0}
+.sale-photo-spread img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+#sale-newsletter article{border-color:#c4cfc1}
+</style>
+<nav>✦ &nbsp; Ari Alerts</nav><main><header><div class="hero-copy"><span class="kicker">Ariana Grande merch tracker</span><h1>Ari<br><em>Alerts</em></h1><p>Keep tabs on vinyl, tour merch, and pieces you’re waiting to see restocked.</p><button class="primary" id="add">＋ Add merch</button></div><div class="hero-image" aria-hidden="true"></div></header><div class="tab-sheet">
+<div id="dashboard" class="dashboard" role="group" aria-label="Collection sections"></div>
+
+<section id="price-tracker" hidden aria-labelledby="tracker-title"><div class="section-head"><h2 id="tracker-title">Price tracker</h2><button id="tracker-refresh" type="button">Refresh prices</button></div><p class="muted">Lowest verified asking price from supported storefronts and your saved listing link, before shipping. Prices are tracked separately by currency.</p><div id="tracker-content"></div></section><section id="sale-newsletter" hidden aria-labelledby="sale-title"><div class="sale-masthead"><p>ARI ALERTS</p><h2 id="sale-title">The Sale Edit</h2><p>Current offers from official stores</p></div><div class="sale-photo-spread" aria-hidden="true"><img src="sale-tulips.webp" alt="" loading="lazy"><img src="sale-portrait.webp" alt="" loading="lazy"><img src="sale-vinyl.webp" alt="" loading="lazy"></div>
+<p id="sale-status" role="status"></p><div id="sale-offers"></div></section><div class="folder-panel"><section id="live-dashboard" aria-labelledby="live-title"><div class="section-head"><h2 id="live-title">Live wishlist listings</h2><button id="refresh-listings">Refresh listings</button></div><p class="muted">Checks Ariana Grande’s U.S. and Canadian stores, Republic Records, and r.e.m. beauty.</p><p id="live-status" class="muted" role="status"></p><div id="live-results"></div></section><section id="merch-catalog" hidden aria-labelledby="merch-catalog-title"><div class="section-head"><h2 id="merch-catalog-title">Official store merch</h2><button id="merch-refresh" type="button">Refresh catalog</button></div><p id="merch-instructions">Choose a size if available, then tap a product image to add it to your wishlist.</p><label>Search official merch<input id="merch-search" type="search" placeholder="Search by product name"></label><p id="merch-status" role="status"></p><div id="merch-products"></div></section><section id="beauty-banner" hidden><div class="beauty-copy"><h2>R.E.M. Beauty</h2><p>Keep track of shades you want and the ones you’ve collected.</p><button id="beauty-add" class="primary">＋ Add to wishlist</button><a href="https://rembeauty.com/" target="_blank" rel="noopener noreferrer">Browse r.e.m. beauty</a></div><div class="beauty-photo" aria-hidden="true"></div></section><section id="record-section" hidden><p id="save-notice" role="status"></p><div class="section-head"><h2 id="shelf-heading">Vinyl shelf</h2><div class="actions"><label class="shelf-sort-label">Sort shelf <select id="shelf-sort"><option value="none">None (manual order)</option><option value="album">Album title (A–Z)</option><option value="date">Date added (newest first)</option></select></label><button id="rearrange-shelf" type="button" aria-pressed="false">Rearrange shelf</button><button id="add-vinyl">＋ Add owned vinyl</button></div></div><p id="shelf-order-status" role="status" class="muted"></p><div class="shelf" id="shelf"></div><div class="actions shelf-navigation" id="shelf-navigation" role="group" aria-label="Collection shelf pages" hidden><button type="button" id="shelf-previous" aria-controls="shelf">Previous</button><span id="shelf-page" role="status"></span><button type="button" id="shelf-next" aria-controls="shelf">Next</button></div></section>
+<div class="section-head"><h2><span id="list-title">Wishlist</span> <span id="count" class="badge"></span></h2><button id="add-wish" class="primary">＋ Add to wishlist</button></div><div class="toolbar"><button id="collection-view" type="button" aria-pressed="false">View collected items</button><input id="search" type="search" aria-label="Search watchlist" placeholder="Search by item or store"><select id="filter" aria-label="Filter by availability"><option>All statuses</option><option>In stock</option><option>Sold out</option><option>Preorder</option><option>Unknown</option></select></div><section id="cards" aria-live="polite"></section></div><p id="sync-status" class="muted" role="status">Syncing collection…</p><footer class="muted">Your wishlist and vinyl shelf sync across devices when you sign in. Open a product listing to check it, then log the latest price and availability here.</footer></div></main>
+<dialog id="editor"><form id="form"><h2 id="heading"></h2><label>Section<select id="category"></select></label><label class="owned-toggle"><input id="owned" type="checkbox"> In my collection</label><label id="preset-label" hidden>Vinyl variant<select id="preset"></select></label><label id="fragrance-label" hidden>Item name<select id="fragrance-preset"></select></label><label id="name-label">Item name<input id="name" required maxlength="120" placeholder="K, Bye for Now (SWT) vinyl"></label><label id="artwork-label" hidden>Product image URL<input id="artwork" type="url" placeholder="https://"><small>Optional. Paste a direct image link to choose the picture shown.</small></label><label>Store<input id="shop" maxlength="100" placeholder="Official store or resale marketplace"></label><label>Product link<input id="url" type="url" placeholder="https://"></label><label>Observed price<input id="price" type="number" min="0" step=".01" placeholder="Leave blank if unknown"></label><label>Currency<select id="currency"><option>USD</option><option>CAD</option><option>GBP</option><option>EUR</option><option>AUD</option><option>JPY</option></select></label><label>Availability<select id="status"><option>Unknown</option><option>In stock</option><option>Sold out</option><option>Preorder</option></select></label><div class="actions"><button class="primary">Save check</button><button id="cancel" type="button">Cancel</button></div><p id="error" role="alert"></p></form></dialog>
+<script>
+const get=id=>document.getElementById(id);
+const key='ari-merch-watch-v1';
+const categories=['Music','Makeup','Fragrances','Merch','Collectibles'];
+const categoryLabel=category=>category==='All'?'Home':category==='Makeup'?'R.E.M. Beauty':category;
+let active='All';
+const openWishlistItems=new Set();
+let showCollected=false;
+let liveData, liveError=false, liveLoading=false;
+const vinylCatalog=[
+ ['Yours Truly','Standard LP','Clear & white swirl','10th anniversary LP','Pink & gray swirl (Urban Outfitters)','Pink & cream LP (As seen on tour)'],
+ ['My Everything','Standard LP','Half clear / purple','10th anniversary 2LP','Pink 10th anniversary 2LP (Books-A-Million)','Lavender marble (Urban Outfitters)','Baby pink / black wave LP (As seen on tour)'],
+ ['Dangerous Woman','Standard 2LP','Purple & black swirl','10th anniversary 2LP (2026 artwork)','10th anniversary store exclusive (2026 artwork)','10th anniversary store exclusive (2016 artwork)','Pink & black swirl (Urban Outfitters)','Milky black marble 2LP (As seen on tour)'],
+ ['Sweetener','Standard 2LP','Opaque peach 2LP','Clear & orange splatter (Urban Outfitters)','Pink & orange burst 2LP (As seen on tour)'],
+ ['thank u, next','Black 2LP','Clear 2LP','Half clear / pink 2LP','Orchid & black swirl (Urban Outfitters)','Pink & clear marble 2LP (As seen on tour)'],
+ ['Positions','Black LP','Coke bottle clear LP','Glow-in-the-Dark LP','Deluxe Fifth Anniversary Edition 2LP','Deluxe periwinkle purple & clear swirl 2LP','Pink & mint green splatter LP (As seen on tour)'],
+ ['K Bye for Now (SWT Live)','2021 Record Store Day 3LP'],
+ ['eternal sunshine','Standard LP','Exclusive cover no. 1','Exclusive cover no. 2','Exclusive cover no. 3','Exclusive cover no. 4','Ruby LP (Walmart listing)','Alternate cover (Target exclusive)'],
+ ['eternal sunshine deluxe: brighter days ahead','Deluxe LP','Translucent marble 2LP','Transparent dark blue marble (Urban Outfitters)','Opaque blue marble lenticular cover 2LP (As seen on tour)'],
+ ['petal','Ghosty LP','Cloudy gray girl LP','Translucent pearly white LP','Opal girly lenticular LP','Picture disc','Ivory storm marble (Urban Outfitters)','Target exclusive LP'],
+ ['Christmas & Chill','Target exclusive LP','10th anniversary clear LP with snowflake etching'],
+ ['7-inch singles','positions','34+35','yes, and?','the boy is mine','supernatural','twilight zone','dandelion','Hampstead','hate that i made you love me (dandelion white)','hate that i made you love me (fluffy tail gray)']
+];
+const pressingArtwork={"Yours Truly · Standard LP": "artwork/pressing-0.webp", "Yours Truly · Clear & white swirl": "artwork/pressing-1.webp", "Yours Truly · 10th anniversary LP": "artwork/pressing-2.webp", "My Everything · Standard LP": "artwork/pressing-3.webp", "My Everything · Half clear / purple": "artwork/pressing-4.webp", "My Everything · 10th anniversary 2LP": "artwork/pressing-5.webp", "Dangerous Woman · Standard 2LP": "artwork/pressing-6.webp", "Dangerous Woman · Purple & black swirl": "artwork/pressing-7.webp", "Dangerous Woman · 10th anniversary 2LP (2026 artwork)": "artwork/pressing-8.webp", "Dangerous Woman · 10th anniversary store exclusive (2026 artwork)": "artwork/pressing-9.webp", "Dangerous Woman · 10th anniversary store exclusive (2016 artwork)": "artwork/pressing-10.webp", "Sweetener · Standard 2LP": "artwork/pressing-11.webp", "Sweetener · Opaque peach 2LP": "artwork/pressing-12.webp", "thank u, next · Black 2LP": "artwork/pressing-13.webp", "thank u, next · Clear 2LP": "artwork/pressing-14.webp", "thank u, next · Half clear / pink 2LP": "artwork/pressing-15.webp", "Positions · Black LP": "artwork/pressing-16.webp", "Positions · Coke bottle clear LP": "artwork/pressing-17.webp", "eternal sunshine · Standard LP": "artwork/pressing-18.webp", "eternal sunshine · Exclusive cover no. 1": "artwork/pressing-19.webp", "eternal sunshine · Exclusive cover no. 2": "artwork/pressing-20.webp", "eternal sunshine · Exclusive cover no. 3": "artwork/pressing-21.webp", "eternal sunshine · Exclusive cover no. 4": "artwork/pressing-22.webp", "eternal sunshine deluxe: brighter days ahead · Deluxe LP": "artwork/pressing-23.webp", "petal · Ghosty LP": "artwork/pressing-24.webp", "petal · Cloudy gray girl LP": "artwork/pressing-25.webp", "petal · Translucent pearly white LP": "artwork/pressing-26.webp", "positions · 7-inch": "artwork/pressing-27.webp", "34+35 · 7-inch": "artwork/pressing-28.webp", "yes, and? · 7-inch": "artwork/pressing-29.webp", "the boy is mine · 7-inch": "artwork/pressing-30.webp", "supernatural · 7-inch": "artwork/pressing-31.webp", "twilight zone · 7-inch": "artwork/pressing-32.webp", "dandelion · 7-inch": "artwork/pressing-33.webp", "Hampstead · 7-inch": "artwork/pressing-34.webp", "hate that i made you love me (dandelion white) · 7-inch": "artwork/pressing-35.webp", "hate that i made you love me (fluffy tail gray) · 7-inch": "artwork/pressing-36.webp", "K Bye for Now (SWT Live) · 2021 Record Store Day 3LP": "artwork/pressing-37.webp", "Christmas & Chill · 10th anniversary clear LP with snowflake etching": "https://cdn.shopify.com/s/files/1/0087/7943/1993/files/AG_Christmas_Chill_Packshot.png?v=1764597539", "Positions · Deluxe Fifth Anniversary Edition 2LP": "https://cdn.shopify.com/s/files/1/0884/2126/9808/files/Ariana-Grande_Positions-Deluxe-Fifth-Anniversary-Edition-2LP_Vinyl_s519112_o7775684_a596861_v13681091.20bd68c3.png?v=1761751566", "Sweetener · Clear & orange splatter (Urban Outfitters)": "artwork/sweetener-uo-splatter.webp"};
+const exactPressings={"Yours Truly · Pink & cream LP (As seen on tour)": "yours truly lp (pink & cream)", "My Everything · Baby pink / black wave LP (As seen on tour)": "my everything lp (baby pink/ black wave)", "Dangerous Woman · Milky black marble 2LP (As seen on tour)": "dangerous woman 2lp (milky black marble)", "Sweetener · Pink & orange burst 2LP (As seen on tour)": "sweetener 2lp (pink & orange burst)", "thank u, next · Pink & clear marble 2LP (As seen on tour)": "thank u next 2lp (pink & clear marble)", "Positions · Pink & mint green splatter LP (As seen on tour)": "positions lp (pink & mint green splatter)", "eternal sunshine deluxe: brighter days ahead · Opaque blue marble lenticular cover 2LP (As seen on tour)": "eternal sunshine: brighter days ahead lenticular cover 2lp (opaque blue marble)","Positions · Glow-in-the-Dark LP":"Positions (Glow-in-the-Dark LP)","Yours Truly · Standard LP": "Yours Truly LP", "Yours Truly · Clear & white swirl": "yours truly lp (clear & white swirl)", "Yours Truly · 10th anniversary LP": "Yours Truly 10th Anniversary LP", "My Everything · Standard LP": "My Everything LP", "My Everything · Half clear / purple": "my everything lp (half clear/purple)", "My Everything · 10th anniversary 2LP": "My Everything (Tenth Anniversary Edition) 2LP", "Dangerous Woman · Standard 2LP": "Dangerous Woman 2LP", "Dangerous Woman · Purple & black swirl": "dangerous woman 2lp (purple & black swirl)", "Dangerous Woman · 10th anniversary 2LP (2026 artwork)": "Dangerous Woman Tenth Anniversary Edition 2LP (2026 Art)", "Dangerous Woman · 10th anniversary store exclusive (2026 artwork)": "Dangerous Woman Tenth Anniversary Edition 2LP (2026 Art - Store Exclusive)", "Dangerous Woman · 10th anniversary store exclusive (2016 artwork)": "Dangerous Woman Tenth Anniversary Edition 2LP (2016 Art - Store Exclusive)", "Sweetener · Standard 2LP": "Sweetener 2LP", "Sweetener · Opaque peach 2LP": "sweetener 2lp (peach colored opaque)", "thank u, next · Black 2LP": "Thank you, next (2LP)", "thank u, next · Clear 2LP": "thank u, next (Clear 2LP)", "thank u, next · Half clear / pink 2LP": "thank u, next 2lp (half clear/pink)", "Positions · Black LP": "Positions Vinyl", "Positions · Coke bottle clear LP": "positions lp (coke bottle clear)", "K Bye for Now (SWT Live) · 2021 Record Store Day 3LP": "", "eternal sunshine · Standard LP": "Eternal Sunshine LP", "eternal sunshine · Exclusive cover no. 1": "eternal sunshine (exclusive cover no. 1) LP", "eternal sunshine · Exclusive cover no. 2": "eternal sunshine (exclusive cover no. 2) LP", "eternal sunshine · Exclusive cover no. 3": "eternal sunshine (exclusive cover no. 3) LP", "eternal sunshine · Exclusive cover no. 4": "eternal sunshine (exclusive cover no. 4) LP", "eternal sunshine deluxe: brighter days ahead · Deluxe LP": "Eternal Sunshine Deluxe: Brighter Days Ahead LP", "eternal sunshine deluxe: brighter days ahead · Translucent marble 2LP": "", "petal · Ghosty LP": "petal ghosty lp", "petal · Cloudy gray girl LP": "petal cloudy gray girl lp (store exclusive)", "petal · Translucent pearly white LP": "petal translucent pearly white lp", "petal · Opal girly lenticular LP": "", "petal · Picture disc": "", "positions · 7-inch": "Positions 7\"", "34+35 · 7-inch": "34+35 7”", "yes, and? · 7-inch": "yes, and? 7\"", "the boy is mine · 7-inch": "the boy is mine 7\"", "supernatural · 7-inch": "Supernatural 7\"", "twilight zone · 7-inch": "twilight zone 7\"", "dandelion · 7-inch": "Dandelion 7\"", "Hampstead · 7-inch": "Hampstead 7\"", "hate that i made you love me (dandelion white) · 7-inch": "hate that i made you love me - dandelion white 7\"", "hate that i made you love me (fluffy tail gray) · 7-inch": "hate that i made you love me - fluffy tail gray 7\"", "Christmas & Chill · 10th anniversary clear LP with snowflake etching": "christmas & chill 10th anniversary edition lp (clear w/ snowflake etching)", "Positions · Deluxe Fifth Anniversary Edition 2LP": "Positions Deluxe Fifth Anniversary Edition 2LP"};
+const preset=get('preset');
+preset.add(new Option('Choose a vinyl variant',''));
+for(const [album,...variants] of vinylCatalog){
+ const group=document.createElement('optgroup');
+ group.label=album;
+ for(const variant of variants){
+  const title=album==='7-inch singles'?variant+' · 7-inch':album+' · '+variant;
+  group.append(new Option(album==='7-inch singles'?variant:title+(title.endsWith(' · Translucent marble 2LP')?' (Barnes & Noble, Target)':''),title));
+ }
+ preset.append(group);
+}
+preset.add(new Option('Custom vinyl variant…','custom'));
+const fragranceNames=[
+ 'Ari by Ariana Grande','Cloud','Cloud 2.0 Intense','Cloud Aurora','Cloud Pink',
+ 'God Is A Woman','MOD Blush','MOD Vanilla','Moonlight','R.E.M.','R.E.M. Cherry Eclipse',
+ 'Sweet Like Candy','Thank U, Next','Thank U Next 2.0',
+ 'LOVENOTES Angel’s Kiss','LOVENOTES Pink Woods','LOVENOTES Pressed Petals','LOVENOTES Vanilla Suede',
+ 'LOVENOTES Full Collection','Ariana Grande Vault Collection','God Is A Woman Deluxe Travel Set',
+ 'Cloud Pink + Sweet Like Candy Spray Pen Duo'
+];
+const fragrancePreset=get('fragrance-preset');
+fragrancePreset.add(new Option('Choose a fragrance',''));
+for(const name of fragranceNames)fragrancePreset.add(new Option(name));
+fragrancePreset.add(new Option('Custom fragrance…','custom'));
+fragrancePreset.onchange=updateNameField;
+function updateNameField(){
+ const music=get('category').value==='Music';
+ const fragrances=get('category').value==='Fragrances';
+ const custom=music?preset.value==='custom':!fragrances||fragrancePreset.value==='custom';
+ get('fragrance-label').hidden=!fragrances;
+ fragrancePreset.required=fragrances;
+ get('preset-label').hidden=!music;
+ const supportsArtwork=true;
+ get('artwork-label').hidden=!supportsArtwork;
+ get('artwork').disabled=!supportsArtwork;
+ preset.required=music;
+ get('name-label').hidden=!custom;
+ get('name').required=false;
+}
+get('category').onchange=updateNameField;
+preset.onchange=()=>{
+ updateNameField();
+ if(preset.value==='Positions · Deluxe Fifth Anniversary Edition 2LP'&&!get('url').value){
+  get('url').value='https://shopde.arianagrande.com/en/collections/positions/products/ariana-grande-positions-deluxe-fifth-anniversary-edition-2lp-107733';
+ }
+};
+const categoryOf=item=>item.category??'Merch';
+for(const category of categories)get('category').add(new Option(categoryLabel(category),category));
+let items=JSON.parse(localStorage.getItem(key)||'[]'), editing;
+const queueKey=key+'-sync-queue';
+const importKey=key+'-synced';
+let pending=JSON.parse(localStorage.getItem(queueKey)||'[]');
+if(!localStorage.getItem(importKey)&&!pending.length){
+ pending=items.map(item=>({id:item.id,item,imported:true}));
+}
+let syncing=false;
+function persistItems(next){
+ localStorage.setItem(key,JSON.stringify(next));
+ items=next;
+ render();
+}
+const save=next=>{
+ const previous=new Map(items.map(item=>[item.id,item]));
+ for(const item of next){
+  if(previous.get(item.id)!==item)pending.push({id:item.id,item});
+  previous.delete(item.id);
+ }
+ for(const id of previous.keys())pending.push({id,item:null});
+ localStorage.setItem(queueKey,JSON.stringify(pending));
+ persistItems(next);
+ syncCollection();
+};
+async function syncCollection(){
+ if(syncing)return;
+ syncing=true;
+ try{
+  do{
+   const batch=pending.slice(0,50);
+   const response=await fetch('/api/collection',batch.length?{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(batch)
+   }:{cache:'no-store'});
+   if(!response.ok)throw new Error('Sync unavailable');
+   const result=await response.json();
+   pending.splice(0,batch.length);
+   localStorage.setItem(queueKey,JSON.stringify(pending));
+   if(!pending.length){
+    localStorage.setItem(importKey,'1');
+    const remote=new Map(result.items.map(item=>[item.id,item]));
+    const ordered=items.flatMap(item=>{
+     const updated=remote.get(item.id);
+     remote.delete(item.id);
+     return updated?[updated]:[];
+    });
+    const next=[...remote.values(),...ordered];
+    if(JSON.stringify(next)!==JSON.stringify(items))persistItems(next);
+   }
+  }while(pending.length);
+  get('sync-status').textContent='Collection synced';
+ }catch{
+  get('sync-status').textContent='Saved on this device. Sync will retry.';
+ }finally{syncing=false;}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncCollection()});
+window.addEventListener('online',syncCollection);
+setInterval(()=>{if(!document.hidden)syncCollection()},30000);
+function element(tag,value,parent,className){
+ const node=document.createElement(tag);
+ node.textContent=value;
+ if(className)node.className=className;
+ parent.append(node);
+ return node;
+}
+const money=check=>check.price===null?'Price unknown':new Intl.NumberFormat(undefined,{style:'currency',currency:check.currency,currencyDisplay:'code'}).format(check.price);
+const date=check=>new Date(check.time).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
+function edit(item,owned=false){
+ editing=item;
+ get('form').reset();
+ get('category').value=item?categoryOf(item):active==='All'?'Merch':active;
+ get('owned').checked=item?Boolean(item.owned):owned;
+ get('heading').textContent=item?'Log a product check':'Add merch';
+ get('error').textContent='';
+ if(item){
+  const latest=item.checks[0];
+  for(const field of ['name','shop','url'])get(field).value=item[field];
+  for(const field of ['price','currency','status'])get(field).value=latest[field]??'';
+ }
+ get('artwork').value=item?.artwork??'';
+ if(item&&categoryOf(item)==='Fragrances')fragrancePreset.value=fragranceNames.includes(item.name)?item.name:'custom';
+ if(item&&categoryOf(item)==='Music'){
+  preset.value=[...preset.options].some(option=>option.value===item.name)?item.name:'custom';
+ }
+ updateNameField();
+ get('editor').showModal();
+}
+function normalize(text){
+ return text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim();
+}
+function productKey(value){
+ try{
+  const url=new URL(value);
+  const handle=url.pathname.match(/\/products\/([^/]+)\/?$/)?.[1];
+  if(handle)return url.hostname.replace(/^www[.]/,'')+'/'+handle;
+ }catch{}
+ return '';
+}
+function linkedListing(item,listings){
+ const key=productKey(item.url);
+ if(!key)return;
+ const candidates=listings.filter(listing=>productKey(listing.url)===key);
+ const variant=new URL(item.url).searchParams.get('variant');
+ if(variant)return candidates.find(listing=>new URL(listing.url).searchParams.get('variant')===variant);
+ if(candidates.length===1)return candidates[0];
+}
+function syncLinkedItems(data){
+ let changed=false;
+ const next=items.map(item=>{
+  if(item.owned||!item.url)return item;
+  const listing=linkedListing(item,data.listings);
+  if(!listing)return item;
+  const name=listing.title+(listing.variant==='Default Title'?'':' · '+listing.variant);
+  const location=new URL(listing.url).hostname;
+  const linked={name,location,store:listing.store,image:listing.image??null};
+  const previous=item.checks[0];
+  const check={price:Number.isFinite(listing.price)?listing.price:null,currency:listing.currency,status:listing.available===true?'In stock':listing.available===false?'Sold out':'Unknown',time:Date.parse(data.checkedAt)};
+  const same=['price','currency','status'].every(field=>check[field]===previous[field]);
+  if(same&&JSON.stringify(linked)===JSON.stringify(item.linked))return item;
+  changed=true;
+  return {...item,linked,checks:same?item.checks:[check,...item.checks]};
+ });
+ if(changed)save(next);
+}
+function matches(item,listing){
+ const key=productKey(item.url);
+ if(key&&key===productKey(listing.url)){
+  const variant=new URL(item.url).searchParams.get('variant');
+  return !variant||new URL(listing.url).searchParams.get('variant')===variant;
+ }
+ const title=normalize(listing.title);
+ const combined=normalize(listing.title+' '+listing.variant);
+ if(Object.hasOwn(exactPressings,item.name)){
+  const expected=normalize(exactPressings[item.name]);
+  return Boolean(expected)&&(title===expected||combined===expected);
+ }
+ const wanted=normalize(item.name);
+ return Boolean(wanted)&&(title===wanted||combined===wanted);
+}
+function showWishlistImage(item,parent,listing){
+ const identity=normalize([item.name,item.linked?.name,item.url].filter(Boolean).join(' '));
+ const fallback=categoryOf(item)==='Collectibles'&&/\bpop\b/.test(identity)&&
+  /\belphaba\b/.test(identity)&&/\bglinda\b/.test(identity)?'elphaba-glinda-pop.png':'';
+ const source=item.productImage||item.artwork||item.linked?.image||pressingArtwork[item.name]||listing?.image||fallback;
+ if(!source)return;
+ const image=element('img','',parent,'wishlist-image');
+ image.alt='';
+ image.loading='lazy';
+ image.referrerPolicy='no-referrer';
+ image.onerror=()=>{
+  if(fallback&&image.getAttribute('src')!==fallback)image.src=fallback;
+  else image.remove();
+ };
+ image.src=source;
+}
+function showPriceSummary(listings,group){
+ const available=listings.filter(entry=>entry.available===true&&Number.isFinite(entry.price));
+ for(const currency of new Set(available.map(entry=>entry.currency))){
+  const sorted=available.filter(entry=>entry.currency===currency).sort((a,b)=>a.price-b.price);
+  const middle=Math.floor(sorted.length/2);
+  const summary=element('p',currency+' · '+sorted.length+' available · ',group,'muted');
+  for(const [index,label,entry] of [[0,'Lowest',sorted[0]],[1,'Median',sorted[middle]],[2,'Highest',sorted.at(-1)]]){
+   if(index)summary.append(' · ');
+   if(index===1&&sorted.length%2===0){
+    summary.append(label+' '+money({...entry,price:(entry.price+sorted[middle-1].price)/2}));
+   }else{
+    const link=element('a',label+' '+money(entry),summary);
+    link.href=entry.url;link.target='_blank';link.rel='noopener noreferrer';
+   }
+  }
+ }
+}
+const discogsAlbums={
+ 'Yours Truly':'593431-Yours-Truly',
+ 'My Everything':'723794-My-Everything',
+ 'Dangerous Woman':'1001638-Dangerous-Woman',
+ 'Sweetener':'1408887-Sweetener',
+ 'K Bye for Now (SWT Live)':'1657166-K-Bye-For-Now-Swt-Live',
+ 'Positions':'1831958-Positions',
+ 'eternal sunshine':'3418216-Eternal-Sunshine',
+ 'petal':'4301262-Petal'
+};
+function addLivePressingLink(row,id){
+ row.append(' · ');
+ const link=element('a','Discogs release '+id,row);
+ link.href='https://www.discogs.com/sell/release/'+id;
+ link.target='_blank';link.rel='noopener noreferrer';
+}
+const discogsChecks=new Map();
+function currentDiscogsPage(master,page){
+ const key=master+':'+page;
+ const cached=discogsChecks.get(key);
+ if(cached&&Date.now()-cached.time<120000)return cached.result;
+ const storageKey='ari-discogs-prices:'+key;
+ const result=fetch('/api/discogs?'+new URLSearchParams({master,page})).then(response=>{
+  if(!response.ok)throw new Error('Discogs unavailable');
+  return response.json();
+ }).then(data=>{
+  const stamp=Date.now();
+  const saved=JSON.parse(localStorage.getItem(storageKey)||'null');
+  const previous=new Map((saved?.versions??[]).map(version=>[version.id,version]));
+  data.versions=data.versions.map(version=>version.stats?{...version,observed:version.observed??stamp}:previous.get(version.id)??version);
+  localStorage.setItem(storageKey,JSON.stringify(data));
+  return data;
+ }).catch(error=>{
+  discogsChecks.delete(key);
+  const saved=JSON.parse(localStorage.getItem(storageKey)||'null');
+  if(saved)return saved;
+  throw error;
+ });
+ discogsChecks.set(key,{time:Date.now(),result});
+ return result;
+}
+function showDiscogsLink(item,group,expanded=false){
+ if(categoryOf(item)!=='Music')return;
+ const album=Object.keys(discogsAlbums).find(title=>normalize(title)===normalize(item.name.split(' · ')[0]));
+ if(!album)return;
+ const master=discogsAlbums[album].split('-')[0];
+ const details=element('details','',group);
+ element('summary','Live Discogs prices by pressing',details);
+ const results=element('div','',details);
+ let page=1,loaded=false;
+ async function loadPage(){
+  results.textContent='Checking Discogs…';
+  try{
+   const {versions,pages}=await currentDiscogsPage(master,page);
+   results.replaceChildren();
+   element('p','Lowest asking price per pressing, before shipping. Compare the edition details with your wishlist item.',results,'muted');
+   const list=element('ul','',results);
+   const lowestByCurrency=new Map();
+   for(const {stats} of versions){
+    const price=stats?.lowest_price;
+    if(stats?.num_for_sale>0&&Number.isFinite(price?.value)){
+     lowestByCurrency.set(price.currency,Math.min(price.value,lowestByCurrency.get(price.currency)??Infinity));
+    }
+   }
+   for(const version of versions){
+    const row=element('li',[version.country,version.year,version.format,version.catno].filter(Boolean).join(' · '),list);
+    const stats=version.stats, lowest=stats?.lowest_price;
+    const label=lowest&&Number.isFinite(lowest.value)?money({price:lowest.value,currency:lowest.currency})+' lowest · '+stats.num_for_sale+' for sale':stats?.num_for_sale===0?'No active listings':'Price unavailable';
+    if([19103635,19115746].includes(version.id))addLivePressingLink(row,version.id);
+    const priceLine=element('div',label+(version.observed&&(Date.now()-version.observed>120000||[19103635,19115746].includes(version.id))?' · Last verified '+new Date(version.observed).toLocaleString():''),row);
+    if(stats?.num_for_sale>0&&lowest&&lowestByCurrency.get(lowest.currency)===lowest.value)priceLine.classList.add('tracker-lowest');
+   }
+   if(!versions.length)element('p','No vinyl pressings found.',results);
+   if(page>1)element('button','Previous pressings',results).onclick=()=>{page--;loadPage()};
+   if(page<pages)element('button','More pressings',results).onclick=()=>{page++;loadPage()};
+   loaded=true;
+  }catch{
+   results.textContent='No verified Discogs price yet.';
+   element('button','Retry',results).onclick=loadPage;
+   loaded=true;
+  }
+ }
+ details.ontoggle=()=>{if(details.open&&!loaded){loaded=true;loadPage()}};
+ details.open=expanded;
+}
+function renderLive(){
+ get('live-dashboard').hidden=active!=='All';
+ const results=get('live-results'), status=get('live-status');
+ results.replaceChildren();
+ const wanted=items.filter(item=>!item.owned);
+ get('refresh-listings').disabled=liveLoading||!wanted.length;
+ if(!wanted.length){
+  status.textContent='Add an item to a wishlist to see matching listings here.';
+  return;
+ }
+ if(liveLoading){status.textContent='Checking storefronts…';return;}
+ if(liveError){status.textContent='Could not check storefronts. Try refreshing.';return;}
+ if(!liveData){status.textContent='Ready to check storefronts.';return;}
+ const checked=new Date(liveData.checkedAt).toLocaleString();
+ status.textContent='Checked '+checked+(liveData.unavailable.length?' · Unavailable: '+liveData.unavailable.join(', '):'');
+ for(const item of wanted){
+  const group=element('article','',results,'listing-group');
+  const listings=liveData.listings.filter(listing=>matches(item,listing));
+  showWishlistImage(item,group,listings[0]);
+  element('h3',item.linked?.name??item.name,group);
+  showDiscogsLink(item,group);
+  showPriceSummary(listings,group);
+  listings.sort((a,b)=>Number(b.available===true)-Number(a.available===true)||a.currency.localeCompare(b.currency)||a.price-b.price);
+  if(!listings.length)element('p',item.url?'Could not verify this product link. If the product has multiple shades, try saving the link for your exact shade.':'No matching listing from the storefronts checked.',group,'muted');
+  for(const listing of listings){
+   const row=element('div','',group,'listing-row');
+   const link=element('a',listing.store+(listing.variant==='Default Title'?'':' · '+listing.variant),row);
+   link.href=listing.url;link.target='_blank';link.rel='noopener noreferrer';
+   const price=money({...listing,price:Number.isFinite(listing.price)?listing.price:null});
+   const stock=listing.available===true?'Available to order':listing.available===false?'Sold out':'Stock unknown';
+   element('span',price+' · '+stock,row);
+  }
+ }
+}
+async function refreshListings(){
+ if(liveLoading||!items.some(item=>!item.owned))return;
+ liveLoading=true;
+ renderLive();
+ renderTracker();
+ try{
+  const response=await fetch('/api/listings',{cache:'no-store'});
+  if(!response.ok)throw new Error('Listings unavailable');
+  liveData=await response.json();
+  const missing=[...new Set(items.filter(item=>!item.owned&&productKey(item.url)&&
+   !liveData.listings.some(listing=>matches(item,listing)&&productKey(listing.url)===productKey(item.url))).map(item=>item.url))];
+  for(let offset=0;offset<missing.length;offset+=6){
+   const products=await Promise.allSettled(missing.slice(offset,offset+6).map(async url=>{
+    const lookup=await fetch('/api/product?'+new URLSearchParams({url}),{signal:AbortSignal.timeout(9000)});
+    return (await lookup.json()).product;
+   }));
+   for(const result of products)if(result.status==='fulfilled'&&result.value)liveData.listings.push(result.value);
+  }
+  syncLinkedItems(liveData);
+  const tracked=items.filter(item=>(item.starred||categoryOf(item)==='Music')&&!item.owned&&item.url);
+  const quotes=await Promise.allSettled(tracked.map(async item=>{
+   const reply=await fetch('/api/tracked-quote?'+new URLSearchParams({url:item.url}),{signal:AbortSignal.timeout(15000)});
+   const {quote}=await reply.json();
+   return [item.id,quote?[{...quote,available:true,tracked:true}]:[]];
+  }));
+  liveData.trackedQuotes=Object.fromEntries(quotes.filter(result=>result.status==='fulfilled').map(result=>result.value));
+  trackPrices(liveData);
+  liveError=false;
+ }catch{liveError=true;}
+ finally{liveLoading=false;renderTracker();if(['Music','Makeup','Collectibles'].includes(active)&&liveData)render();else renderLive();}
+}
+const productCatalogs={
+ Merch:{endpoint:'merch',title:'Official store merch',store:'Ariana Grande Official Store (US)',option:'size'},
+ Makeup:{endpoint:'beauty',title:'Shop R.E.M. Beauty',store:'r.e.m. beauty',option:'shade'},
+ Fragrances:{endpoint:'fragrances',title:'Shop Ariana Grande Fragrances',store:'Ariana Grande Fragrances',option:'size'}
+};
+let merchItems=null,merchLoading=false,merchBackupDate=null,merchCategory=null,merchRequest=0;
+async function loadMerch(){
+ const catalog=productCatalogs[merchCategory];
+ if(!catalog)return;
+ const request=++merchRequest;
+ merchLoading=true;
+ get('merch-refresh').disabled=true;
+ get('merch-status').textContent='Loading official store merch…';
+ try{
+  const response=await fetch('/api/'+catalog.endpoint,{cache:'no-store'});
+  if(!response.ok)throw new Error('Catalog unavailable');
+  const data=await response.json();
+  if(request!==merchRequest)return;
+  merchItems=data.items;
+  merchBackupDate=data.snapshotDate??null;
+  renderMerch();
+ }catch{if(request===merchRequest)get('merch-status').textContent='The official store catalog could not be loaded. Try Refresh catalog.';}
+ finally{if(request===merchRequest){merchLoading=false;get('merch-refresh').disabled=false;}}
+}
+function renderMerch(){
+ const catalog=productCatalogs[merchCategory];
+ const grid=get('merch-products');
+ grid.replaceChildren();
+ const query=normalize(get('merch-search').value);
+ const products=(merchItems??[]).filter(product=>normalize(product.title).includes(query));
+ get('merch-status').textContent=(products.length?products.length+(merchBackupDate?' products in saved catalog':(merchCategory==='Merch'?' products available to order':' products')):'No matching products.')+(merchBackupDate?' · Live feed unavailable. Saved '+merchBackupDate+'. Prices and stock may have changed.':'');
+ for(const product of products){
+  const card=element('article','',grid,'merch-product');
+  const button=element('button','',card);
+  const picture=element('img','',button);
+  picture.alt='';picture.loading='lazy';
+  const title=element('strong',product.title,button);
+  const price=element('span','',button);
+  const action=element('span','',button);
+  const select=product.variants.length>1?element('select','',card):null;
+  if(select){
+   select.setAttribute('aria-label','Choose option for '+product.title);
+   product.variants.forEach((variant,index)=>select.add(new Option(variant.title,String(index))));
+  }
+  const chosen=()=>product.variants[Number(select?.value??0)];
+  const exists=()=>items.some(item=>item.url===chosen().url);
+  function update(){
+   const variant=chosen();
+   if(variant.image){picture.src=variant.image;picture.hidden=false;}
+   else{picture.removeAttribute('src');picture.hidden=true;}
+   price.textContent=money({price:Number.isFinite(variant.price)?variant.price:null,currency:'USD'});
+   button.disabled=exists();
+   action.textContent=exists()?'Already saved':variant.available===false?'Sold out · Add to wishlist':'Add to wishlist';
+  }
+  if(select)select.onchange=update;
+  button.onclick=()=>{
+   if(exists())return;
+   const variant=chosen();
+   const name=product.title+(variant.title==='Default Title'?'':' · '+variant.title);
+   const item={id:crypto.randomUUID(),name,shop:catalog.store,url:variant.url,productImage:variant.image,category:merchCategory,owned:false,
+    checks:[{price:Number.isFinite(variant.price)?variant.price:null,currency:'USD',status:merchBackupDate?'Unknown':variant.available===false?'Sold out':'In stock',time:merchBackupDate?Date.parse(merchBackupDate):Date.now()}]};
+   try{save([item,...items]);update();get('merch-status').textContent=name+' added to your wishlist.';}
+   catch{get('merch-status').textContent='Could not save '+name+'.';}
+  };
+  update();
+ }
+}
+get('merch-refresh').onclick=loadMerch;
+get('merch-search').oninput=()=>{if(merchItems)renderMerch()};
+let trackerItem='',trackerCurrency='',trackerRange=30;
+function trackPrices(data,onlyId){
+ let changed=false;
+ const time=Date.parse(data.checkedAt);
+ if(!Number.isFinite(time))return;
+ const next=items.map(item=>{
+  if(!item.starred||item.owned||(onlyId&&item.id!==onlyId))return item;
+  const history=item.priceTrack??[];
+  const lows=new Map();
+  for(const listing of [...data.listings,...(data.trackedQuotes?.[item.id]??[])]){
+   if(listing.available!==true||!Number.isFinite(listing.price)||(!listing.tracked&&!matches(item,listing)))continue;
+   const existing=lows.get(listing.currency);
+   if(!existing||listing.price<existing.price)lows.set(listing.currency,listing);
+  }
+  const points=[];
+  for(const [currency,listing] of lows){
+   const prior=history.findLast(point=>point.currency===currency);
+   if(!prior||time>prior.time&&(prior.price!==listing.price||time-prior.time>=86400000))
+    points.push({time,currency,price:listing.price,url:listing.url,store:listing.store});
+  }
+  if(!points.length)return item;
+  changed=true;
+  return {...item,priceTrack:[...history,...points].slice(-400)};
+ });
+ if(changed)save(next);
+}
+function chartNode(tag,attributes,parent){
+ const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [key,value] of Object.entries(attributes))node.setAttribute(key,value);
+ parent.append(node);
+ return node;
+}
+function drawTracker(points,parent,currency){
+ const min=Math.min(...points.map(point=>point.price)),max=Math.max(...points.map(point=>point.price));
+ const delta=Math.max((max-min)*.12,max*.015,.1), low=min-delta,high=max+delta;
+ const start=points[0].time,end=points.at(-1).time;
+ const x=time=>start===end?280:20+520*(time-start)/(end-start);
+ const y=price=>183-158*(price-low)/(high-low);
+ const coords=points.map(point=>x(point.time)+','+y(point.price));
+ const chart=chartNode('svg',{viewBox:'0 0 630 219',role:'img','aria-label':'Price history in '+currency,class:'tracker-chart'},parent);
+ for(let step=0;step<=3;step++){
+  const price=low+(high-low)*step/3, level=y(price);
+  chartNode('line',{x1:20,y1:level,x2:540,y2:level,stroke:'#41464e'},chart);
+  chartNode('text',{x:548,y:level+5},chart).textContent=price.toFixed(2);
+ }
+ if(points.length>1){
+  chartNode('polygon',{points:coords.join(' ')+' 540,183 20,183',fill:'#561f31','fill-opacity':'.6'},chart);
+  chartNode('polyline',{points:coords.join(' '),fill:'none',stroke:'#f37d9b','stroke-width':2},chart);
+ }
+ const latest=points.at(-1);
+ chartNode('circle',{cx:x(latest.time),cy:y(latest.price),r:4,fill:'#ffc9db'},chart);
+ const label=time=>new Date(time).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+ chartNode('text',{x:x(start),y:207,'text-anchor':start===end?'middle':'start'},chart).textContent=label(start);
+ if(start!==end)chartNode('text',{x:540,y:207,'text-anchor':'end'},chart).textContent=label(end);
+}
+function showCurrentQuotes(item,panel){
+ if(categoryOf(item)==='Collectibles'){
+  showCollectiblePrices(item,panel);
+  return;
+ }
+ const section=element('section','',panel,'tracker-quotes');
+ element('h3','Current listing prices',section);
+ if(normalize(item.name).includes('positions deluxe fifth anniversary')){
+  const officialUrl='https://shopde.arianagrande.com/en/collections/positions/products/ariana-grande-positions-deluxe-fifth-anniversary-edition-2lp-107733';
+  const fresh=liveData?.listings.find(listing=>matches(item,listing)&&Number.isFinite(listing.price)&&listing.store==='Ariana Grande Official Store (Germany)');
+  const price=fresh??{price:44.99,currency:'EUR',available:false,url:officialUrl};
+  const row=element('p','',section);
+  const link=element('a','German official store · '+money(price),row);
+  link.href=price.url;link.target='_blank';link.rel='noopener noreferrer';
+  row.append(' · ');
+  if(price.available===false)element('strong','Out of stock',row,'tracker-stock-out');
+  else row.append(price.available===true?'Available':'Stock unknown');
+  row.append(
+   (fresh?'':' · Verified Nov 27, 2026, 2:15 a.m. ET'));
+  element('h4','Discogs sale history · 2025 deluxe pressings',section);
+  element('p','Discogs showed zero active listings for these pressings when checked Nov 27, 2026. The figures below are past sale prices in USD.',section,'muted');
+  for(const [region,id,low,median,high] of [['Europe',35848807,140,198.90,332.50],['U.S.',35884330,125,175,275]]){
+   const comparison=element('p','',section);
+   const release=element('a',region+' pressing',comparison);
+   release.href='https://www.discogs.com/sell/release/'+id;
+   release.target='_blank';release.rel='noopener noreferrer';
+   const usd=price=>money({price,currency:'USD'});
+   comparison.append(' · Lowest '+usd(low)+' · Median '+usd(median)+' · Highest '+usd(high));
+  }
+ }
+ if(!liveData){
+  element('p',liveLoading?'Checking listings…':'Refresh prices to check listings.',section,'muted');
+  return;
+ }
+ const matchesByUrl=new Map();
+ for(const listing of liveData.listings){
+  if(listing.available===true&&Number.isFinite(listing.price)&&matches(item,listing))matchesByUrl.set(listing.url,listing);
+ }
+ for(const listing of liveData.trackedQuotes?.[item.id]??[]){
+  if(!matchesByUrl.has(listing.url)&&Number.isFinite(listing.price))matchesByUrl.set(listing.url,listing);
+ }
+ const quotes=[...matchesByUrl.values()].sort((a,b)=>a.currency.localeCompare(b.currency)||a.price-b.price);
+ if(!quotes.length){
+  element('p','No in-stock asking price verified from the storefronts or saved link checked.',section,'muted');
+  return;
+ }
+ const stats=element('div','',section,'tracker-price-summary');
+ for(const currency of new Set(quotes.map(quote=>quote.currency))){
+  const prices=quotes.filter(quote=>quote.currency===currency).map(quote=>quote.price);
+  const middle=Math.floor(prices.length/2);
+  const median=prices.length%2?prices[middle]:(prices[middle-1]+prices[middle])/2;
+  const row=element('div','',stats,'tracker-controls');
+  for(const [label,price] of [['Lowest',prices[0]],['Median',median],['Highest',prices.at(-1)]]){
+   const cell=element('div','',row);
+   element('span',label,cell,'muted');
+   element('strong',money({price,currency}),cell,label==='Lowest'?'tracker-lowest':undefined);
+  }
+  element('p',prices.length+' verified '+currency+' '+(prices.length===1?'listing':'listings'),stats,'muted');
+ }
+ const table=element('table','',section);
+ const header=element('tr','',element('thead','',table));
+ for(const label of ['Source','Asking price'])element('th',label,header).scope='col';
+ const body=element('tbody','',table);
+ for(const quote of quotes){
+  const row=element('tr','',body);
+  element('td',quote.store+(quote.variant&&quote.variant!=='Default Title'?' · '+quote.variant:''),row);
+  element('td',money(quote),row);
+ }
+ element('p','Checked '+new Date(liveData.checkedAt).toLocaleString()+' · Before shipping',section,'muted');
+}
+function renderTracker(){
+ get('price-tracker').hidden=active!=='All';
+ if(active!=='All')return;
+ const wanted=items.filter(item=>item.starred&&!item.owned);
+ const panel=get('tracker-content');
+ panel.replaceChildren();
+ get('tracker-refresh').disabled=liveLoading||!wanted.length;
+ if(!wanted.length){element('p','Star an item in any wishlist to track it here.',panel);return;}
+ const picker=element('select','',panel);
+ picker.setAttribute('aria-label','Tracked wishlist item');
+ for(const item of wanted)picker.add(new Option(item.linked?.name??item.name,item.id));
+ const item=wanted.find(item=>item.id===trackerItem)??wanted[0];
+ picker.value=item.id;
+ picker.onchange=()=>{trackerItem=picker.value;trackerCurrency='';renderTracker()};
+ const product=element('div','',panel,'tracker-product');
+ showWishlistImage(item,product,liveData?.listings.find(listing=>matches(item,listing)));
+ element('h3',item.linked?.name??item.name,product);
+ const stockListings=(liveData?.listings??[]).filter(listing=>matches(item,listing));
+ const hasAvailable=stockListings.some(listing=>listing.available===true)||
+  Boolean(liveData?.trackedQuotes?.[item.id]?.length);
+ const confirmedSoldOut=stockListings.length&&stockListings.every(listing=>listing.available===false);
+ if(!hasAvailable&&confirmedSoldOut)element('strong','Out of stock',product,'tracker-stock-out');
+ const history=item.priceTrack??[];
+ if(!history.length){
+  showCurrentQuotes(item,panel);
+  showDiscogsLink(item,panel,true);
+  element('p',liveLoading?'Checking listings…':'No chart history recorded yet for this item.',panel,'muted');
+  return;
+ }
+ const controls=element('div','',panel,'tracker-controls');
+ const currencies=[...new Set(history.map(point=>point.currency))];
+ const currency=currencies.includes(trackerCurrency)?trackerCurrency:currencies[0];
+ for(const code of currencies){
+  const button=element('button',code,controls);
+  button.setAttribute('aria-pressed',String(code===currency));
+  button.onclick=()=>{trackerCurrency=code;renderTracker()};
+ }
+ const points=history.filter(point=>point.currency===currency).sort((a,b)=>a.time-b.time);
+ const latest=points.at(-1);
+ const visible=points.filter(point=>!trackerRange||point.time>=latest.time-trackerRange*86400000);
+ const quote=element('p',money(latest),panel,'tracker-quote');
+ const change=latest.price-visible[0].price;
+ if(visible.length>1)element('span',(change>0?'+':'')+money({price:change,currency}),quote,'tracker-change'+(change>0?' up':''));
+ const link=element('a',latest.store?'Last observed at '+latest.store:'Open last observed listing',panel);
+ link.href=latest.url;link.target='_blank';link.rel='noopener noreferrer';
+ element('p','Price observed '+new Date(latest.time).toLocaleString()+(liveLoading?' · Checking…':liveError?' · Latest check failed':''),panel,'muted');
+ drawTracker(visible,panel,currency);
+ const ranges=element('div','',panel,'tracker-controls');
+ for(const [days,label] of [[1,'1D'],[7,'7D'],[30,'1M'],[0,'All']]){
+  const button=element('button',label,ranges);
+  button.setAttribute('aria-pressed',String(trackerRange===days));
+  button.onclick=()=>{trackerRange=days;renderTracker()};
+ }
+ showCurrentQuotes(item,panel);
+ showDiscogsLink(item,panel,true);
+}
+get('tracker-refresh').onclick=()=>{discogsChecks.clear();renderTracker();refreshListings()};
+setInterval(()=>{if(active==='All'&&!document.hidden&&items.some(item=>item.starred&&!item.owned))refreshListings()},900000);
+const collectibleSources={
+ eBay:q=>'https://www.ebay.com/sch/i.html?_nkw='+q,
+ Vinted:q=>'https://www.vinted.com/catalog?search_text='+q,
+ Mercari:q=>'https://www.mercari.com/search/?keyword='+q,
+ Funko:q=>'https://funko.com/search/?q='+q,
+ BoxLunch:q=>'https://www.boxlunch.com/search?q='+q,
+ Poshmark:q=>'https://poshmark.com/search?query='+q
+};
+const shizListings=[
+ ['eBay',85,'https://www.ebay.com/itm/117525551161'],
+ ['eBay',85,'https://www.ebay.com/itm/366599882563'],
+ ['eBay',100,'https://www.ebay.com/itm/206462919979'],
+ ['eBay',124.99,'https://www.ebay.com/itm/900051515750'],
+ ['Mercari',199.99,'https://www.mercari.com/us/item/m86495429614/']
+];
+function showCollectiblePrices(item,parent){
+ const section=element('section','',parent,'tracker-quotes');
+ element('h4','Collectibles price comparison',section);
+ const identity=normalize([item.name,item.url].filter(Boolean).join(' '));
+ const exact=identity.includes('84859')||identity.includes('20071817947')||
+  ['elphaba','glinda','shiz'].every(word=>identity.includes(word));
+ const quotes=new Map(exact?shizListings.map(([store,price,url])=>[url,{store,price,url,currency:'USD'}]):[]);
+ const result=element('div','',section);
+ const status=element('p','',section,'muted');
+ function display(){
+  result.replaceChildren();
+  const available=[...quotes.values()];
+  for(const currency of new Set(available.map(quote=>quote.currency))){
+   const entries=available.filter(quote=>quote.currency===currency).sort((a,b)=>a.price-b.price);
+   const middle=Math.floor(entries.length/2);
+   const median=entries.length%2?entries[middle].price:(entries[middle-1].price+entries[middle].price)/2;
+   const summary=[['Lowest',entries[0].price],['Median',median],['Highest',entries.at(-1).price]];
+   const line=element('p','',result);
+   summary.forEach(([label,price],index)=>{
+    if(index)line.append(' · ');
+    element('span',label+' '+money({price,currency}),line,label==='Lowest'?'tracker-lowest':undefined);
+   });
+   const list=element('ul','',result);
+   for(const quote of entries){
+    const link=element('a',quote.store+' · '+money(quote),element('li','',list));
+    link.href=quote.url;link.target='_blank';link.rel='noopener noreferrer';
+   }
+  }
+  status.textContent=available.length?'Asking prices before shipping and fees.'+(exact?' eBay and Mercari comparison checked Nov 27, 2026. Confirm availability at checkout.':''):'No priced listing verified for this item yet.';
+ }
+ display();
+ if(item.url){
+  fetch('/api/tracked-quote?'+new URLSearchParams({url:item.url}),{signal:AbortSignal.timeout(12000)})
+   .then(response=>response.json()).then(({quote})=>{
+    if(quote&&Number.isFinite(quote.price)){quotes.set(quote.url,quote);display();}
+   }).catch(()=>{});
+ }
+ const searches=element('details','',section);
+ element('summary','Search all six stores',searches);
+ const list=element('ul','',searches);
+ for(const [store,url] of Object.entries(collectibleSources)){
+  const link=element('a','Search '+store,element('li','',list));
+  link.href=url(encodeURIComponent(item.name));link.target='_blank';link.rel='noopener noreferrer';
+ }
+}
+let rearrangingShelf=false, movingRecord=null;
+const shelfPageSize=3;
+let shelfPage=0;
+get('shelf-previous').onclick=()=>{
+ shelfPage--;
+ render();
+ if(get('shelf-previous').disabled)get('shelf-next').focus();
+};
+get('shelf-next').onclick=()=>{
+ shelfPage++;
+ render();
+ if(get('shelf-next').disabled)get('shelf-previous').focus();
+};
+const shelfSurface=get('shelf');
+let hoverDirection=0;
+let hoverTimer;
+function stopShelfHover(){
+ clearTimeout(hoverTimer);
+ hoverDirection=0;
+}
+function advanceShelfOnHover(){
+ const control=get(hoverDirection<0?'shelf-previous':'shelf-next');
+ if(control.disabled){stopShelfHover();return;}
+ shelfPage+=hoverDirection;
+ render();
+ hoverTimer=setTimeout(advanceShelfOnHover,900);
+}
+shelfSurface.addEventListener('pointermove',event=>{
+ if(event.pointerType!=='mouse'||event.buttons||rearrangingShelf||get('shelf-navigation').hidden){
+  stopShelfHover();
+  return;
+ }
+ const bounds=shelfSurface.getBoundingClientRect();
+ const edge=Math.min(32,bounds.width*.09);
+ const direction=event.clientX<bounds.left+edge?-1:event.clientX>bounds.right-edge?1:0;
+ if(direction===hoverDirection)return;
+ stopShelfHover();
+ if(!direction)return;
+ hoverDirection=direction;
+ hoverTimer=setTimeout(advanceShelfOnHover,400);
+});
+shelfSurface.addEventListener('pointerleave',stopShelfHover);
+shelfSurface.addEventListener('pointerdown',stopShelfHover);
+window.addEventListener('blur',stopShelfHover);
+const shelfSort=get('shelf-sort');
+shelfSort.value=localStorage.getItem('ari-shelf-sort')||'none';
+if(!shelfSort.value)shelfSort.value='none';
+shelfSort.onchange=()=>{
+ stopShelfHover();
+ localStorage.setItem('ari-shelf-sort',shelfSort.value);
+ shelfPage=0;
+ rearrangingShelf=false;
+ movingRecord=null;
+ render();
+};
+const albumTitle=record=>record.name.split(' · ')[0];
+const addedTime=record=>record.addedAt??record.checks.at(-1)?.time??0;
+get('rearrange-shelf').onclick=()=>{
+ stopShelfHover();
+ rearrangingShelf=!rearrangingShelf;
+ movingRecord=null;
+ render();
+};
+function selectShelfPosition(records,record){
+ if(!movingRecord||movingRecord===record.id){
+  movingRecord=movingRecord===record.id?null:record.id;
+  render();
+  get('shelf').querySelector('[aria-pressed="true"]')?.focus();
+  return;
+ }
+ const ids=records.map(entry=>entry.id);
+ const destination=ids.indexOf(record.id);
+ const source=ids.indexOf(movingRecord);
+ if(source<0){movingRecord=null;render();return;}
+ ids.splice(source,1);
+ ids.splice(destination,0,movingRecord);
+ const order=new Map(ids.map((id,index)=>[id,index]));
+ movingRecord=null;
+ save(items.map(item=>order.has(item.id)&&item.shelfOrder!==order.get(item.id)?{...item,shelfOrder:order.get(item.id)}:item));
+ get('shelf').querySelectorAll('.sleeve')[destination%shelfPageSize]?.focus();
+ get('shelf-order-status').textContent='Shelf order saved. Select another record to move, or choose Done.';
+}
+function shelfArtwork(record){
+ const identity=normalize([record.name,record.linked?.name,record.url].filter(Boolean).join(' '));
+ const sweetenerSplatter=identity.includes('sweetener')&&(
+  identity.includes('clear orange splatter')||identity.includes('clear and orange splatter')||
+  identity.includes('sweetener uo exclusive 2xlp'));
+ if(sweetenerSplatter)return [pressingArtwork['Sweetener · Clear & orange splatter (Urban Outfitters)']];
+ const variants=Object.keys(pressingArtwork);
+ const exact=variants.find(key=>normalize(key)===normalize(record.name));
+ const retailerMatch=variants.find(key=>exactPressings[key]&&identity.includes(normalize(exactPressings[key])));
+ const albums=[...new Set(variants.filter(key=>!key.endsWith(' · 7-inch')).map(key=>key.split(' · ')[0]))]
+  .sort((a,b)=>b.length-a.length);
+ const album=albums.find(title=>(' '+identity+' ').includes(' '+normalize(title)+' '))??
+  (/\bk bye for now\b/.test(identity)?'K Bye for Now (SWT Live)':undefined);
+ const cover=variants.find(key=>key.startsWith(album+' · '));
+ return [...new Set([record.productImage,record.artwork,record.linked?.image,pressingArtwork[exact],pressingArtwork[retailerMatch],pressingArtwork[cover]].filter(Boolean))];
+}
+const saleFallbacks={
+ Merch:{name:'30% off eligible merch with PETAL30 · Exclusions apply',url:'https://shop.arianagrande.com/'},
+ Music:{name:'Black Friday vinyl offers · Up to 40% off select titles at Republic Records',url:'https://www.republicrecords.com/collections/vinyl?page=3'},
+ 'R.E.M. Beauty':{name:'Black Friday offers · 30% to 70% off select products',url:'https://rembeauty.com/'},
+ Fragrances:{name:'God Is A Woman Deluxe Travel Set · Marked on sale',url:'https://arianagrandefragrances.com/'}
+};
+function readSavedSale(){
+ try{return JSON.parse(localStorage.getItem('ari-sale-verified-v1')||'{}')??{};}catch{return {};}
+}
+let saleDay='',salePending=false;
+const saleDate=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',dateStyle:'medium'});
+async function refreshSale(){
+ const day=saleDate.format(new Date());
+ if(active!=='Sale'||saleDay===day||salePending||document.hidden)return;
+ salePending=true;
+ const status=get('sale-status');
+ status.textContent='Checking store prices…';
+ try{
+  const response=await fetch('/api/sale-edit');
+  if(!response.ok)throw Error('Could not check prices');
+  const data=await response.json();
+  const destination=get('sale-offers');
+  destination.replaceChildren();
+  const saved=readSavedSale();
+  for(const section of data.sections){
+   const article=element('article','',destination);
+   element('h3',section.category,article);
+   if(!section.unavailable&&!section.unsupported)saved[section.category]={checkedAt:data.checkedAt,offers:section.offers};
+   const previous=saved[section.category];
+   const fallback=saleFallbacks[section.category];
+   const offers=section.unavailable?(previous?.offers.length?previous.offers:fallback?[fallback]:[]):section.offers;
+   if(section.unavailable&&offers.length){
+    const checked=previous?.offers.length?saleDate.format(new Date(previous.checkedAt)):'Nov 27, 2026';
+    element('p','Last verified '+checked+' · Live check unavailable. Confirm the offer at the store.',article,'muted');
+   }else if(!offers.length){
+    element('p',section.unavailable?'Live check unavailable. No saved offer for this store.':section.unsupported?'No automated sale source is connected.':'No marked-down items found in the store feed.',article);
+   }
+   for(const offer of offers){
+    const row=element('p','',article);
+    const link=element('a',offer.name,row);
+    link.href=offer.url;link.target='_blank';link.rel='noopener noreferrer';
+    const usd=price=>money({price,currency:'USD'});
+    if(Number.isFinite(offer.price))row.append(' · '+usd(offer.price)+' (was '+usd(offer.regular)+')');
+   }
+  }
+  try{localStorage.setItem('ari-sale-verified-v1',JSON.stringify(saved));}catch{}
+  status.textContent='Refresh attempted '+saleDate.format(new Date(data.checkedAt))+' · Listed markdowns before shipping and tax';
+  if(data.sections.some(section=>!section.unavailable&&!section.unsupported))saleDay=day;
+ }catch{status.textContent='Could not refresh the edition. Check again when you reopen Sale.';}
+ finally{salePending=false;}
+}
+document.addEventListener('visibilitychange',refreshSale);
+setInterval(refreshSale,60000);
+function render(){
+ get('sale-newsletter').hidden=active!=='Sale';
+ refreshSale();
+ document.body.classList.toggle('sale-page',active==='Sale');
+ document.body.dataset.collectionTheme={Fragrances:'pink',Merch:'christmas',Collectibles:'blue'}[active]??'';
+
+
+ document.body.classList.toggle('music-wishlist',active==='Music');
+
+ renderTracker();
+ const merch=get('merch-catalog');
+ const catalog=productCatalogs[active];
+ merch.hidden=!catalog;
+ if(catalog&&merchCategory!==active){
+  merchCategory=active;
+  merchItems=null;
+  get('merch-products').replaceChildren();
+  get('merch-search').value='';
+  get('merch-search').placeholder='Search by product name';
+  get('merch-catalog-title').textContent=catalog.title;
+  get('merch-instructions').textContent='Choose a '+catalog.option+' if available, then tap a product image to add it to your wishlist.';
+  loadMerch();
+ }else if(!catalog&&merchCategory){
+  merchCategory=null;
+  merchRequest++;
+ }
+ renderLive();
+ if((['All','Makeup','Collectibles'].includes(active))&&!liveData&&!liveLoading&&!liveError)refreshListings();
+ const list=get('cards');
+ list.replaceChildren();
+ document.body.classList.toggle('makeup',active==='Makeup');
+ document.body.classList.toggle('home-wishlist',active==='All');
+ get('beauty-banner').hidden=active!=='Makeup';
+ const dashboard=get('dashboard');
+ dashboard.replaceChildren();
+ for(const category of ['All',...categories,'Sale']){
+  const tile=element('button',categoryLabel(category),dashboard);
+  tile.setAttribute('aria-pressed',String(active===category));
+  tile.onclick=()=>{active=category;showCollected=false;render();get('dashboard').children[['All',...categories,'Sale'].indexOf(category)].focus()};
+ }
+ const section=items.filter(item=>active==='All'||categoryOf(item)===active);
+ get('list-title').textContent=active==='All'?'Wishlist':categoryLabel(active)+' wishlist';
+ get('count').textContent=section.filter(item=>!item.owned).length+' wanted';
+ const vinylShelf=active==='Music';
+ const hasShelf=['Music','Makeup','Merch'].includes(active);
+ get('record-section').hidden=!hasShelf;
+ get('shelf-heading').textContent=vinylShelf?'Vinyl shelf':categoryLabel(active)+' collection';
+ get('add-vinyl').textContent=vinylShelf?'＋ Add owned vinyl':'＋ Add collected item';
+ shelfSort.querySelector('[value="album"]').textContent=vinylShelf?'Album title (A–Z)':'Item name (A–Z)';
+ const shelf=get('shelf');
+ shelf.replaceChildren();
+ const records=section.filter(item=>hasShelf&&item.owned)
+  .sort((a,b)=>(a.shelfOrder??Number.MAX_SAFE_INTEGER)-(b.shelfOrder??Number.MAX_SAFE_INTEGER));
+ if(shelfSort.value==='album'){
+  const title=vinylShelf?albumTitle:item=>item.name;
+  records.sort((a,b)=>title(a).localeCompare(title(b),undefined,{sensitivity:'base'}));
+ }
+ if(shelfSort.value==='date')records.sort((a,b)=>addedTime(b)-addedTime(a));
+ const rearrange=get('rearrange-shelf');
+ rearrange.hidden=shelfSort.value!=='none';
+ rearrange.disabled=records.length<2&&!rearrangingShelf;
+ rearrange.textContent=rearrangingShelf?'Done':'Rearrange shelf';
+ rearrange.setAttribute('aria-pressed',String(rearrangingShelf));
+ const selected=records.find(record=>record.id===movingRecord);
+ get('shelf-order-status').textContent=!rearrangingShelf?'':selected?'Tap the position where you want to move '+selected.name+'.':'Tap a record, then tap its new position.';
+ if(!records.length){
+  element('p',vinylShelf?'Your shelf is empty. Add a vinyl you own or check one off your Music wishlist.':'Your shelf is empty. Add a collected item or mark an item on this wishlist as owned.',shelf);
+  element('div','',shelf,'empty-ledge');
+ }
+ const pageCount=Math.ceil(records.length/shelfPageSize);
+ shelfPage=Math.max(0,Math.min(shelfPage,pageCount-1));
+ const start=shelfPage*shelfPageSize;
+ const end=Math.min(start+shelfPageSize,records.length);
+ get('shelf-navigation').hidden=pageCount<2;
+ get('shelf-previous').disabled=shelfPage===0;
+ get('shelf-next').disabled=shelfPage>=pageCount-1;
+ get('shelf-page').textContent=records.length?(start+1)+'–'+end+' of '+records.length:'';
+ const ledge=records.length?element('div','',shelf,'ledge-row'):null;
+ for(const record of records.slice(start,end)){
+  const slot=element('div','',ledge,'shelf-slot');
+  const tile=element('button','',slot,'sleeve');
+  tile.setAttribute('aria-label',record.name);
+  const flip=element('span','',tile,'sleeve-flip');
+  flip.setAttribute('aria-hidden','true');
+  const front=element('span','',flip,'sleeve-face');
+  element('span',record.name,flip,'sleeve-face sleeve-back');
+  const artwork=vinylShelf?shelfArtwork(record):[record.productImage,record.artwork,record.linked?.image].filter(Boolean);
+  if(!vinylShelf)tile.classList.add('product-sleeve');
+  if(artwork.length){
+   const img=element('img','',front);
+   img.alt='';
+   img.loading='lazy';
+   let attempt=0;
+   img.onerror=()=>{
+    attempt++;
+    if(attempt<artwork.length){img.src=artwork[attempt];return;}
+    const placeholder=document.createElement('span');
+    placeholder.className='sleeve-placeholder';
+    placeholder.textContent='◉';
+    img.replaceWith(placeholder);
+   };
+   img.src=artwork[0];
+  }else element('span','◉',front,'sleeve-placeholder');
+  if(rearrangingShelf)tile.setAttribute('aria-pressed',String(record.id===movingRecord));
+  tile.onclick=()=>rearrangingShelf?selectShelfPosition(records,record):edit(record);
+  if(!rearrangingShelf){
+   const remove=element('button','Remove from shelf',slot,'shelf-remove');
+   remove.type='button';
+   remove.setAttribute('aria-label','Remove '+record.name+' from shelf');
+   remove.onclick=()=>{
+    if(!confirm('Move '+record.name+' from your shelf to your wishlist?'))return;
+    save(items.map(item=>item.id===record.id?{...item,owned:false}:item));
+    get('shelf').querySelector('.sleeve')?.focus();
+   };
+  }
+ }
+ const query=get('search').value.trim().toLowerCase(), filter=get('filter').value;
+ const collectionView=get('collection-view');
+ collectionView.textContent=showCollected?'Back to wishlist':'View collected items';
+ collectionView.setAttribute('aria-pressed',String(showCollected));
+ if(showCollected)get('list-title').textContent=active==='All'?'Collected items':categoryLabel(active)+' collection';
+ const visible=section.filter(item=>Boolean(item.owned)===showCollected);
+ const shown=visible.filter(item=>(item.name+' '+item.shop+' '+(item.linked?.name??'')+' '+(item.linked?.store??'')).toLowerCase().includes(query)&&(filter==='All statuses'||item.checks[0].status===filter));
+ if(!shown.length){
+  const empty=element('div','',list,'empty');
+  element('h3',visible.length?'No matching items':showCollected?'No collected items':'Your wishlist is empty',empty);
+  element('p',visible.length?'Try another search or stock status.':showCollected?'Check off a wishlist item to see it here.':'Add an item you want to collect.',empty,'muted');
+  return;
+ }
+ for(const item of shown){
+  const check=item.checks[0], card=element('article','',list,'card');
+  let info=card;
+  const title=item.linked?.name??item.name;
+  const listing=liveData?.listings.find(listing=>matches(item,listing));
+  if(active==='All'){
+   const disclosure=element('details','',card,'wishlist-disclosure');
+   disclosure.open=openWishlistItems.has(item.id);
+   disclosure.ontoggle=()=>{if(disclosure.open)openWishlistItems.add(item.id);else openWishlistItems.delete(item.id)};
+   const summary=element('summary','',disclosure);
+   showWishlistImage(item,summary,listing);
+   element('span',title,summary,'wishlist-item-title');
+   info=element('div','',disclosure,'wishlist-row-details');
+  }else{
+   showWishlistImage(item,card,listing);
+   element('h3',title,info);
+  }
+  element('span',check.status,info,'badge');
+  if(active==='All'&&!item.owned)showDiscogsLink(item,info);
+  element('div',item.linked?.store||item.shop||'Store unspecified',info,'muted');
+  if(item.linked)element('div',item.linked.location,info,'muted');
+  else if(item.url&&!item.owned&&liveData)element('p','No exact match for this link. For a product with multiple options, use the link for the specific variant.',info,'muted');
+  if(active==='Music'&&!item.owned){
+   const quotes=[...(liveData?.listings??[]).filter(listing=>listing.available===true&&matches(item,listing)),
+    ...(liveData?.trackedQuotes?.[item.id]??[])];
+   const lowest=new Map();
+   for(const quote of quotes){
+    if(!Number.isFinite(quote.price))continue;
+    if(!lowest.has(quote.currency)||quote.price<lowest.get(quote.currency).price)lowest.set(quote.currency,quote);
+   }
+   const summary=element('p','',info,'music-lowest');
+   for(const quote of lowest.values()){
+    if(summary.childNodes.length)summary.append(' · ');
+    const link=element('a','Lowest listed '+money(quote),summary);
+    link.href=quote.url;link.target='_blank';link.rel='noopener noreferrer';
+   }
+   if(!lowest.size)summary.textContent=liveLoading?'Checking listings…':'No current price verified';
+   showDiscogsLink(item,info);
+  }else element('p',money(check),info,'price');
+  element('p','Checked '+date(check),info,'muted');
+  const comparable=item.checks.filter(entry=>entry.currency===check.currency&&entry.price!==null);
+  if(comparable.length>1){
+   const lowest=comparable.reduce((lowest,entry)=>entry.price<lowest.price?entry:lowest);
+   element('p','Lowest logged '+money(lowest),info,'muted');
+  }
+  const toggle=element('label','',info,'owned-toggle');
+  const checkbox=element('input','',toggle);
+  checkbox.type='checkbox';
+  checkbox.checked=Boolean(item.owned);
+  checkbox.onchange=()=>save(items.map(entry=>entry.id===item.id?{...entry,owned:checkbox.checked}:entry));
+  toggle.append(document.createTextNode('Collected'));
+  if(active==='Collectibles'&&!item.owned)showCollectiblePrices(item,info);
+  const actions=element('div','',info,'actions');
+  if(!item.owned){
+   const star=element('button',item.starred?'★ Tracking price':'☆ Track price',actions);
+   star.setAttribute('aria-pressed',String(Boolean(item.starred)));
+   star.onclick=()=>{
+    save(items.map(entry=>entry.id===item.id?{...entry,starred:!entry.starred}:entry));
+    if(!item.starred){if(liveData)trackPrices(liveData,item.id);refreshListings();}
+   };
+  }
+
+  if(item.url){
+   const link=element('a','Open listing',actions);
+   link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';
+  }
+  element('button','Log check',actions,'primary').onclick=()=>edit(item);
+  const details=element('details','',info);
+  element('summary','History ('+item.checks.length+')',details);
+  const history=element('ul','',details);
+  for(const entry of item.checks)element('li',date(entry)+' · '+money(entry)+' · '+entry.status,history);
+  element('button',item.owned?'Remove from collection':'Remove from wishlist',actions).onclick=()=>{
+   const listName=item.owned?'your collection':'your wishlist';
+   if(!confirm('Remove '+title+' and its price history from '+listName+'?'))return;
+   save(items.filter(entry=>entry.id!==item.id));
+   openWishlistItems.delete(item.id);
+   if(productCatalogs[active]&&merchItems)renderMerch();
+  };
+ }
+}
+function refreshIfDue(){
+ if(active==='All'&&!document.hidden&&(!liveData||new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',dateStyle:'short'}).format(new Date(liveData.checkedAt))!==new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',dateStyle:'short'}).format(new Date())))refreshListings();
+}
+document.addEventListener('visibilitychange',refreshIfDue);
+setInterval(refreshIfDue,60000);
+get('refresh-listings').onclick=refreshListings;
+get('add').onclick=()=>edit();
+get('collection-view').onclick=()=>{showCollected=!showCollected;render()};
+get('add-wish').onclick=()=>edit();
+get('beauty-add').onclick=()=>edit();
+get('add-vinyl').onclick=()=>edit(undefined,true);
+get('cancel').onclick=()=>get('editor').close();
+get('search').oninput=render;
+get('filter').onchange=render;
+get('form').onsubmit=async event=>{
+ event.preventDefault();
+ let name=get('category').value==='Music'&&preset.value!=='custom'?preset.value:get('category').value==='Fragrances'&&fragrancePreset.value!=='custom'?fragrancePreset.value:get('name').value.trim(), shop=get('shop').value.trim(), url=get('url').value.trim();
+ let artwork=get('artwork').disabled?'':get('artwork').value.trim();
+ if(artwork&&!/^https?:[/][/]/i.test(artwork)){
+  get('error').textContent='Use an HTTPS or HTTP artwork link.';
+  return;
+ }
+ if(!name&&productKey(url))name=productKey(url).split('/').at(-1).replaceAll('-',' ');
+ if(!name||url&&!/^https?:\/\//i.test(url)){
+  get('error').textContent='Enter an item name and use an HTTPS or HTTP link.';
+  return;
+ }
+ const check={price:get('price').value===''?null:get('price').valueAsNumber,currency:get('currency').value,status:get('status').value,time:Date.now()};
+ const editor=get('editor');
+ const submit=event.submitter??get('form').querySelector('button[type="submit"],button:not([type])');
+ if(submit?.disabled)return;
+ let productImage=url===editing?.url?editing.productImage:undefined;
+ if(url){
+  get('save-notice').textContent='';
+  const controls=[...get('form').elements];
+  const disabled=controls.map(control=>control.disabled);
+  controls.forEach(control=>control.disabled=true);
+  get('error').textContent='Checking the product link…';
+  let product,image;
+  try{
+   const response=await fetch('/api/product?'+new URLSearchParams({url,image:'1'}),{signal:AbortSignal.timeout(14000)});
+   if(response.ok)({product,image}=await response.json());
+  }catch{}
+  finally{controls.forEach((control,index)=>control.disabled=disabled[index]);}
+  if(!editor.open)return;
+  productImage=product?.image||image||productImage;
+  if(product&&get('category').value==='Music'&&get('owned').checked){
+   if(product.price!==null){check.price=product.price;check.currency=product.currency;}
+   if(product.status!=='Unknown')check.status=product.status;
+  }else if(!productImage&&get('category').value==='Music'&&get('owned').checked){
+   get('save-notice').textContent='Saved with your entered details. Automatic lookup needs a supported storefront and a link to the exact variant.';
+  }
+ }
+
+ const item={id:editing?.id??crypto.randomUUID(),name,shop,url,artwork,productImage,addedAt:editing?addedTime(editing):check.time,shelfOrder:editing?.shelfOrder,starred:editing?.starred,priceTrack:editing?.priceTrack,linked:url===editing?.url?editing.linked:undefined,category:get('category').value,owned:get('owned').checked,checks:[check,...(editing?.checks??[])]};
+ try{
+  if(active!=='All')active=item.category;
+  save(editing?items.map(entry=>entry.id===item.id?item:entry):[item,...items]);
+  get('editor').close();
+  if(item.url&&!item.owned)refreshListings();
+ }catch{
+  get('error').textContent='Could not save this check in your browser.';
+ }
+};
+render();
+syncCollection();
+</script></html>
